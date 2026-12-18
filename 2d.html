@@ -5,7 +5,6 @@
     <title>2D လည်ဂျာ V.26.10.30 </title>
     <link rel="icon" href="https://i.ibb.co/6ckfFrqw/Gemini-Generated-Image-nlrzqsnlrzqsnlrz-1-1-1.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         /* Google Fonts ယူခြင်း (Padauk - Unicode, Roboto - English) */
@@ -70,6 +69,14 @@ body {
 /* ကျန်တာတွေ မူရင်းအတိုင်း */
         .log-item { border-bottom: 1px solid #f0f0f0; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #333; }
         .log-item:hover { background: #f9f9f9; }
+        /* 🌙 ပေါက်ဂဏန်း Night-light (History) */
+        @keyframes logGlow {
+            from { box-shadow: 0 0 4px 1px rgba(255,214,0,0.55), inset 0 0 6px rgba(255,214,0,0.35); }
+            to   { box-shadow: 0 0 14px 4px rgba(255,214,0,0.95), inset 0 0 12px rgba(255,214,0,0.6); }
+        }
+        .log-item.log-win { background: #fff8c4 !important; border-left: 4px solid #ff9800; font-weight: bold; animation: logGlow 1.2s ease-in-out infinite alternate; position: relative; z-index: 1; }
+        .log-item.log-win::after { content: attr(data-win); background: #ff9800; color: #fff; border-radius: 10px; padding: 1px 8px; font-size: 12px; margin-left: 6px; white-space: nowrap; }
+
         .btn-delete { color: #ff4444; border: none; background: #ffebee; cursor: pointer; font-size: 14px; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
         .right-panel { width: 28%; display: flex; flex-direction: column; gap: 8px; height: 100%; }
         .user-info-box { background: white; padding: 10px 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #e0e0e0; flex-shrink: 0; }
@@ -599,23 +606,21 @@ input, textarea, select, .tab, .data-table td, .report-table td, .report-table t
             </div>
     </div>
 </div>    
-  <div style="display: flex; align-items: right; margin: 5px 0;">
-    <button onclick="location.href='3d.html'" style="background-color: #2196F3; color: white; padding: 8px 15px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
-      👉 3D-သို့ </button>
-  </div>
-
+  
  <!-- ခလုတ်များ အပိုင်း (အစ) -->
 <div style="display: flex; align-items: center; gap: 5px; margin: 5px 0;">
-    <button onclick="saveCurrentSession()" style="background:#27ae60; color:white; padding: 6px 10px; font-size:12px; border:none; border-radius:4px; white-space: nowrap; display: flex; align-items: center; gap: 3px;">
+    <button onclick="saveCurrentSession()" style="background:#27ae60; color:white; height: 30px; box-sizing: border-box; padding: 0 10px; font-size:12px; line-height: 1; font-weight: normal; border:none; border-radius:4px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px;">
         💾 Save
     </button>
-    <button onclick="saveMasterSystem()" style="background:#e67e22; color:white; padding: 6px 10px; font-size:12px; border:none; border-radius:4px; white-space: nowrap; display: flex; align-items: center; gap: 3px;">
+    <button onclick="saveMasterSystem()" style="background:#e67e22; color:white; height: 30px; box-sizing: border-box; padding: 0 10px; font-size:12px; line-height: 1; font-weight: normal; border:none; border-radius:4px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px;">
         📂 Backup
     </button>
-    <button onclick="openArchiveModal()" style="background:#8e44ad; color:white; padding: 6px 10px; font-size:12px; border:none; border-radius:4px; white-space: nowrap; display: flex; align-items: center; gap: 3px;">
+    <button onclick="openArchiveModal()" style="background:#8e44ad; color:white; height: 30px; box-sizing: border-box; padding: 0 10px; font-size:12px; line-height: 1; font-weight: normal; border:none; border-radius:4px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px;">
         📜 မှတ်တမ်း
     </button>
-
+    <button onclick="location.href='3d.html'" style="background-color: #2196F3; color: white; height: 30px; box-sizing: border-box; padding: 0 10px; font-size:12px; line-height: 1; font-weight: normal; border: none; border-radius: 4px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px;">
+        👉 3D-သို့
+    </button>
     <!-- id="importFile" ကို တစ်ခုတည်း ထားပါမယ် -->
     <input type="file" id="importFile" style="display:none" accept=".json,application/json" onchange="importBackup(this)">
     </div>
@@ -886,12 +891,20 @@ input, textarea, select, .tab, .data-table td, .report-table td, .report-table t
             </div>
                 <div class="input-control-box">
                 <textarea id="rawInput" class="input-area" placeholder="စာရင်းသွင်းရန်..."></textarea>
-                <div style="display:flex; gap:5px;">
-                <button class="btn-submit" onclick="processInput()" style="flex:1;">Submit</button>
-                <button onclick="document.getElementById('scanInput').click()" style="background:#8e44ad; color:white; border:none; border-radius:8px; width:50px; font-size:20px; cursor:pointer;">📷 scan</button>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn-submit" onclick="processInput()" style="flex:1; min-width:90px;">Submit</button>
+                <button type="button" onclick="previewInput()" style="background:#607d8b; color:white; border:none; border-radius:8px; padding:8px 12px; font-weight:bold; font-size:14px; cursor:pointer; flex-shrink:0;" title="မသွင်းခင် ဘယ်လိုဖြစ်မလဲ ကြိုကြည့်မည်">👁️ Preview</button>
+                <button id="btnAiParse" type="button" onclick="parseMessyTextWithAI()" style="background:#0ea5e9; color:white; border:none; border-radius:8px; padding:8px 12px; font-weight:bold; font-size:14px; cursor:pointer; flex-shrink:0;" title="AI Agent ဖြင့် ရှုပ်ထွေးသော စာရင်းခွဲမည်">🤖 AI</button>
+                <button id="btnAiSettings" type="button" onclick="configureAiWorkerUrl()" style="background:#475569; color:white; border:none; border-radius:8px; width:42px; min-height:40px; font-size:16px; cursor:pointer; flex-shrink:0; position:relative; z-index:2;" title="AI Worker URL ပြင်မည်">⚙️</button>
+                <button onclick="document.getElementById('scanInput').click()" style="background:#8e44ad; color:white; border:none; border-radius:8px; width:50px; font-size:20px; cursor:pointer; flex-shrink:0;">📷 scan</button>
                 <input type="file" id="scanInput" accept="image/*" style="display:none;" onchange="scanImage(this)">
-                <button id="btnVoice" class="btn-submit" style="background:#e67e22; width:60px; font-size:20px;">🎤</button>
+                <button type="button" onclick="openCameraScan()" style="background:#16a085; color:white; border:none; border-radius:8px; width:50px; font-size:20px; cursor:pointer; flex-shrink:0;" title="Camera ဖြင့် တိုက်ရိုက်ဖတ်">🔍</button>
+                <input type="file" id="cameraFallbackInput" accept="image/*" capture="environment" style="display:none;" onchange="scanImage(this)">
+                <button id="btnVoice" class="btn-submit" style="background:#e67e22; width:55px; font-size:20px; flex-shrink:0;" title="Mic ဖြင့် စာရင်းပြောမည်">🎤</button>
+                <button id="btnAudioFile" type="button" onclick="document.getElementById('audioFileInput').click()" style="background:#9b59b6; color:white; border:none; border-radius:8px; width:46px; font-size:20px; cursor:pointer; flex-shrink:0;" title="အသံဖိုင် (MP3/M4A/WAV/OGG) ထည့်ဖတ်မည်">🎧</button>
+                <input type="file" id="audioFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.webm" style="display:none;" onchange="parseAudioWithAI(this)">
             </div>
+            <div id="aiStatusMsg" style="display:none; margin-top:6px; padding:8px 10px; border-radius:8px; font-size:13px; background:#e0f2fe; color:#0369a1; font-weight:600;"></div>
         </div>
     </div>
 </div>
@@ -1117,11 +1130,7 @@ window.alert = function(message) {
     }
 };
 
-// confirm() ကိုပါ Override လုပ်ထားချင်ရင် (Optional)
-window.confirm = function(message) {
-    // လိုအပ်ပါက CustomConfirm သို့မဟုတ် True ပေးရန်
-    return window.confirm(message);
-};
+// Native window.confirm preserved
 
 
 // =========================================
@@ -1393,7 +1402,11 @@ if (!settings.customLimits) settings.customLimits = {};
             none; cursor:pointer; border-radius:4px;">🗑️ ရွေးထားတာဖျက်မည်</button>
             </div>` + customers[activeIndex].history.slice().reverse().map((h, i) => {
                 let actualIndex = customers[activeIndex].history.length - 1 - i;
-                return `<div class="log-item"><input type="checkbox" class="row-checkbox" data-index="${actualIndex}"><span style="flex:1; margin-left:8px; font-family:monospace;">${h.text}</span><button class="btn-delete" onclick="deleteLine(${h.id})">×</button></div>`;
+                let _w = String(win || '').trim(); if (/^\d$/.test(_w)) _w = '0' + _w;
+                let _winAmt = (_w.length === 2) ? customers[activeIndex].data.reduce((t, d) => (d.id === h.id && String(d.num) === _w) ? t + d.amt : t, 0) : 0;
+                let _winCls = _winAmt > 0 ? ' log-win' : '';
+                let _winAttr = _winAmt > 0 ? ` data-win="🎯 ${_w} · ${_winAmt.toLocaleString()}"` : '';
+                return `<div class="log-item${_winCls}"${_winAttr}><input type="checkbox" class="row-checkbox" data-index="${actualIndex}"><span style="flex:1; margin-left:8px; font-family:monospace;">${h.text}</span><button class="btn-delete" onclick="deleteLine(${h.id})">×</button></div>`;
             }).join('');
         } else { 
             rawLog.innerHTML = `<div style="padding:20px; text-align:center; color:#999;">စာရင်းချုပ်</div>`; 
@@ -1478,7 +1491,7 @@ if (!settings.customLimits) settings.customLimits = {};
     if (comInput) localStorage.setItem('savedPreLimitCom', comInput.value);
     if (toggleInput) localStorage.setItem('savedPreLimitToggle', toggleInput.checked);
 
-    const odds = 80; 
+    const odds = (typeof settings !== 'undefined' && Number(settings.odds)) ? Number(settings.odds) : 80; 
     const totals = getOriginalTotals(); 
     let totalAccepted = 0;
     
@@ -1522,7 +1535,7 @@ if (!settings.customLimits) settings.customLimits = {};
     let preComPercent = parseFloat(preComInput?.value) || 0;
     
     // Win Odds (ပေါက်ကြေး - ပုံမှန် 80)
-    const odds = 80; 
+    const odds = (typeof settings !== 'undefined' && Number(settings.odds)) ? Number(settings.odds) : 80; 
 
     let cutMode = modeSelect ? modeSelect.value : 'normal';
     let totals = getOriginalTotals(); 
@@ -1875,7 +1888,7 @@ if (!settings.customLimits) settings.customLimits = {};
 }
 // ဖျက်တဲ့ Function လေးပါ ထပ်ထည့်ပေးထားပါတယ်
   function deleteArchiveItem(originalIndex) {
-    if(confirm("ဖျက်မှာ သေချာလား?")) {
+    CustomConfirm.show("ဖျက်မှာ သေချာလား?", function() {
         let archives = JSON.parse(localStorage.getItem('myLedgerDB')) || [];
         // reverse လုပ်ပြီး ပြထားတာမို့ ပြန်ဖျက်ရင် တွက်ရခက်လို့ index အမှန်ကို ရှာဖျက်မယ်
         let realIndex = archives.length - 1 - originalIndex;
@@ -1884,7 +1897,7 @@ if (!settings.customLimits) settings.customLimits = {};
         localStorage.setItem('myLedgerDB', JSON.stringify(archives));
         
         openArchiveModal(); // ချက်ချင်း update ဖြစ်အောင် ပြန်ခေါ်မယ်
-    }
+    });
 }
     // (၄) ဖျက်မည် (Delete)
   function deleteArchive(id) {
@@ -2150,7 +2163,31 @@ function copySplitOverLimitText() {
     CustomConfirm.show("✅ Split စာရင်းကို အပိုင်း (၁) နှင့် (၂) အဖြစ် R ပုံစံဖြင့် Copy ကူးပြီးပါပြီ!");
 }
 
-function processInput() {
+
+  // 👁️ Preview: စာရင်းမသွင်းခင် ဘယ်ဂဏန်း၊ ဘယ်လောက်ဖြစ်မလဲ ကြိုကြည့်ရန် (ဘာမှ မသိမ်းပါ)
+  function previewInput() {
+    const field = $('rawInput');
+    if (!field || !field.value.trim() || activeIndex === -1) return;
+    const original = field.value;
+    window._previewMode = true; window._previewResults = []; window._previewInvalid = [];
+    try { processInput(); } catch (e) { console.error(e); }
+    window._previewMode = false;
+    field.value = original;
+    const res = window._previewResults || [];
+    let grand = 0;
+    let msg = res.map(r => {
+        let t = r.matches.reduce((a, m) => a + m.amt, 0); grand += t;
+        let nums = r.matches.length <= 12 ? r.matches.map(m => m.num + '=' + m.amt).join(' ') : r.matches.length + ' ကွက်';
+        return `• ${r.line}\n   → ${nums} | စုစုပေါင်း ${t.toLocaleString()}`;
+    }).join('\n');
+    if (res.length) msg += `\n\n💰 စုစုပေါင်း: ${grand.toLocaleString()}`;
+    if (window._previewInvalid && window._previewInvalid.length) {
+        msg += `\n\n⚠️ မှားနေသောစာရင်း:\n` + window._previewInvalid.map(r => '• ' + r).join('\n');
+    }
+    CustomConfirm.show('👁️ Preview (မသိမ်းရသေးပါ)\n\n' + (msg || 'စာရင်းမရှိပါ'));
+  }
+
+  function processInput() {
     const field = $('rawInput'); 
     if (!field.value.trim() || activeIndex === -1) return;
 
@@ -2158,6 +2195,8 @@ function processInput() {
     const WARNING_LIMIT = 30000; 
     let todayDate = new Date().toISOString().split('T')[0];
     window._hasDuplicateError = false; 
+    let failedLines = [];
+    let invalidReasons = [];
   
     for (let rawLine of rawLines) {
         if (!rawLine.trim()) continue;
@@ -2176,7 +2215,9 @@ function processInput() {
         line = line.replace(/(\d+)\s*(?:ခွေပူး|ခွေ\s*ပူး|အပူးပါခွေ|အပူးပါ\s*ခွေ|ခွေအပူးပါ|ခွေ\s*အပူးပါ|ခွေp|ခွေa|ခပ|ka)\s*(\d+)/gi, '$1 kp $2');
         line = line.replace(/(?:ခွေပူး|ခွေ\s*ပူး|အပူးပါခွေ|အပူးပါ\s*ခွေ|ခွေအပူးပါ|ခွေ\s*အပူးပါ|ခွေp|ခွေa|ခပ|ka)/gi, 'kp');
         line = line.replace(/ညီအစ်ကို|ညီအကို|ညီကို|ညက|bro|br/g, 'bro');
-
+      
+        line = line.replace(/အပူး၁၀ကွက်|အပူး10ကွက်|အပူးစုံ|အပူး|အပ|ပူး/g, 'ap');
+      
         line = line.replace(/ပါဝါ|ပဝ|power/g, 'pw');
         line = line.replace(/အပါ|ပတ်သီး|ပါတ်|ပတ်|ပါ/g, 'p');
           
@@ -2193,7 +2234,6 @@ function processInput() {
               .replace(/မထိပ်|မထ/g, 'mh')
               .replace(/စုံနောက်|စန/g, 'st')
               .replace(/မနောက်|မန/g, 'mt')
-              .replace(/အပူး၁၀ကွက်|အပူး10ကွက်|အပူး|အပ|ပူး/g, 'ap')
               .replace(/ဒဲ့ကပ်|ကပ်/g, 'dk')
               .replace(/ထိပ်စီး|ထိပ်|ထ/g, 'h');
 
@@ -2213,7 +2253,11 @@ function processInput() {
         line = line.replace(/ဘရိတ်|ဘရ|ဘ|break|bk/g, 'b').replace(/[။၊]/g, ' '); 
 
         let trim = line.trim();
-        if (!trim) continue;
+        if (!trim) {
+            failedLines.push(rawLine);
+            invalidReasons.push(`"${rawLine.trim()}" (စာရင်းပုံစံ မမှန်ပါ)`);
+            continue;
+        }
         trim = trim.replace(/,/g, ' ');
 
         // 📝 စာရင်း တကယ်ထည့်မည့် Function (Helper Function)
@@ -2278,8 +2322,10 @@ function processInput() {
                 else {
                     let hasShortcut = /[a-z\u1000-\u109f]+/i.test(trim); 
                     let isR = /r|အာ/i.test(trim) && !/bro/i.test(trim);
+                    let hasCmdOther = /[a-z\u1000-\u109f]/i.test(trim.replace(/r|အာ/gi, ''));
 
-                    if (hasShortcut && !isR) { 
+                    if (isR && hasCmdOther) { matches = []; }
+                    else if (hasShortcut && !isR) { 
                         processStandardCommands(trim, matches); 
                     } 
                     else {
@@ -2299,8 +2345,10 @@ function processInput() {
                             let expandedNums = [];
                             nums.forEach(n => { if (n.length >= 4 && n.length % 2 === 0) { for (let k = 0; k < n.length; k += 2) expandedNums.push(n.substring(k, k + 2)); } else { expandedNums.push(n); } });
                             
+                            let hasBadNum = false;
                             expandedNums.forEach(n => { 
-                                let fN = n.padStart(2, '0'); if (fN.length !== 2) return; 
+                                let fN = n.padStart(2, '0');
+                                if (n.length !== 2) { hasBadNum = true; return; }
                                 let revN = fN[1] + fN[0];
                                 if (fN === revN) { 
                                     let finalAmt = (typeof settings !== 'undefined' && settings.doublePair) ? (sA + rA) : sA; 
@@ -2310,9 +2358,12 @@ function processInput() {
                                     if (rA > 0) matches.push({ num: revN, amt: rA }); 
                                 } 
                             });
+                            if (hasBadNum) matches = [];
                         } else {
-                            let parts = trim.split(/\s+/).filter(x => /^\d+$/.test(x)); 
-                            if (parts.length > 1) { 
+                            let rawTokens = trim.split(/\s+/).filter(Boolean);
+                            let hasNonDigit = rawTokens.some(x => !/^\d+$/.test(x));
+                            let parts = rawTokens.filter(x => /^\d+$/.test(x)); 
+                            if (!hasNonDigit && parts.length > 1) { 
                                 let amt = parseInt(parts.pop()); 
                                 let tempNums = []; 
                                 parts.forEach(p => { 
@@ -2320,10 +2371,13 @@ function processInput() {
                                         for(let k=0; k<p.length; k+=2) tempNums.push(p.substring(k, k+2)); 
                                     } else { tempNums.push(p); } 
                                 }); 
+                                let hasBadNum = false;
                                 tempNums.forEach(n => { 
                                     let fN = n.padStart(2, '0'); 
-                                    if (fN.length === 2) matches.push({ num: fN, amt: amt }); 
-                                }); 
+                                    if (n.length === 2) matches.push({ num: fN, amt: amt });
+                                    else hasBadNum = true;
+                                });
+                                if (hasBadNum) matches = [];
                             }
                         }
                     }
@@ -2331,35 +2385,30 @@ function processInput() {
             } 
 
             if (matches.length > 0) {
-                let bigAmountItem = matches.find(m => m.amt >= WARNING_LIMIT);
-                let allowAdd = true; 
-                if (bigAmountItem) {
-                    allowAdd = confirm(`⚠️ သတိပေးချက်!\n\nသွင်းငွေပမာဏ (${bigAmountItem.amt}) သည် သတ်မှတ်ချက် (${WARNING_LIMIT}) ထက် များနေပါသည်။\n\nဆက်သွင်းမှာ သေချာပါသလား?`);
-                }
-                if (allowAdd) {
+                if (window._previewMode) { window._previewResults.push({ line: rawLine.trim(), matches: matches.slice() }); return 'ok'; }
+                const _ci = activeIndex;
+                const _commit = () => {
+                    if (!customers[_ci]) return;
                     matches.forEach(m => {
-                        customers[activeIndex].data.push({ 
-                            id: id, 
-                            num: m.num, 
-                            amt: m.amt, 
-                            date: todayDate 
-                        });
-                    }); 
-                    
-                    customers[activeIndex].history.push({ 
-                        id: id, 
-                        text: trim,
-                        date: todayDate
-                    }); 
-                    
-                    saveToStorage(); 
-                    renderAll(); 
+                        customers[_ci].data.push({ id: id, num: m.num, amt: m.amt, date: todayDate });
+                    });
+                    customers[_ci].history.push({ id: id, text: trim, date: todayDate });
+                    saveToStorage();
+                    renderAll();
+                };
+                let bigAmountItem = matches.find(m => m.amt >= WARNING_LIMIT);
+                if (bigAmountItem) {
+                    CustomConfirm.show(`⚠️ သတိပေးချက်!\n\nသွင်းငွေပမာဏ (${bigAmountItem.amt}) သည် သတ်မှတ်ချက် (${WARNING_LIMIT}) ထက် များနေပါသည်။\n\nဆက်သွင်းမှာ သေချာပါသလား?`, _commit);
+                } else {
+                    _commit();
                 }
+                return 'ok';
             }
+            return window._lineDuplicateError ? 'duplicate_error' : 'invalid';
         };
 
         // 🔍 စာရင်းထပ်နေခြင်း ရှိမရှိ စစ်ဆေးခြင်း
-        if (customers[activeIndex] && customers[activeIndex].history) {
+        if (!window._previewMode && customers[activeIndex] && customers[activeIndex].history) {
             let isAlreadyEntered = customers[activeIndex].history.some(h => h.text === trim && h.date === todayDate);
             
             if (isAlreadyEntered) {
@@ -2372,14 +2421,41 @@ function processInput() {
         }
 
         // စာရင်းအသစ်ဆိုလျှင် တန်းထည့်မည်
-        executeLineAddition();
+        window._lineDuplicateError = false;
+        let lineStatus = executeLineAddition();
+        if (lineStatus === 'duplicate_error') {
+            failedLines.push(rawLine);
+        } else if (lineStatus === 'invalid') {
+            failedLines.push(rawLine);
+            let reason = !/\d/.test(trim)
+                ? 'ဂဏန်းနှင့် ငွေပမာဏ မပါဝင်ပါ'
+                : (/r|အာ/.test(trim) && /[a-z\u1000-\u109f]/.test(trim.replace(/bro/g, '').replace(/r|အာ/g, '')))
+                ? 'command (p, kp, b ...) နှင့် r ကို တစ်ကြောင်းတည်း ရောရေး၍ မရပါ - သီးခြားစီခွဲရေးပါ'
+                : /(^|\s)\d(?=\s|$|r)/.test(trim)
+                ? 'ဂဏန်းတစ်လုံးတည်းကို ၂လုံးပေါင်း (ဥပမာ 05) ရေးပါ'
+                : 'ဂဏန်း သို့မဟုတ် ငွေပမာဏ ပုံစံမမှန်ပါ';
+            invalidReasons.push(`"${rawLine.trim()}" (${reason})`);
+        }
     } 
+    if (window._previewMode) { window._previewInvalid = invalidReasons.slice(); return; }
+    if (failedLines.length > 0) {
+        field.value = failedLines.join('\n');
+        if (invalidReasons.length > 0) {
+            CustomConfirm.show(
+                `⚠️ မှားယွင်းနေသော စာရင်း (${invalidReasons.length}) ကြောင်း တွေ့ရှိပါသည်:\n\n` +
+                invalidReasons.map(r => `• ${r}`).join('\n') +
+                `\n\nမှားယွင်းသော စာရင်းကို မဖယ်ထုတ်ဘဲ ချန်ထားပေးပါသည်။ ပြင်ဆင်ပြီး ပြန်ထည့်ပါ။`,
+                () => {}
+            );
+        }
+        return;
+    }
     if (window._hasDuplicateError) {
         return; 
-  }
+    }
     field.value = ""; 
 }
-function processStandardCommands(line, matches) {
+  function processStandardCommands(line, matches) {
     // English Shortcut များ
     const SHORTCUT_LISTS = { 
         'ap': ["00","11","22","33","44","55","66","77","88","99"], 
@@ -2393,7 +2469,7 @@ function processStandardCommands(line, matches) {
         'နတ္ခတ်': 'nk', 'နက္ခတ်': 'nk', 'နတ္ခက်': 'nk',  'နက္ခက်': 'nk', 'နက်ခတ်': 'nk', 'နက်ခက်': 'nk', 'နခ': 'nk', 'နတ်ခတ်': 'nk', 'နတ်ခက်': 'nk', 
         'ပါဝါ': 'pw', 'ပဝ': 'pw',
         'ညီအစ်ကို': 'bro', 'ညီကို': 'bro', 'ညီအကို': 'bro',
-        'အပူး': 'ap', 'အပ': 'ap', 'ပူး': 'ap',
+        'အပူး': 'ap', 'အပ': 'ap', 'ပူး': 'ap','အပူးစုံ': 'ap',
         'မမ': 'mm', 
         'စစ': 'ss', 'စုံစုံ': 'ss',
         'စမ': 'sm', 'စုံမ': 'sm',
@@ -2450,7 +2526,7 @@ function processStandardCommands(line, matches) {
                     
                     if (cmd === 'h' || cmd === 'ထိပ်') globalNums.forEach(n => AL.forEach(x => addMatch(n + x, amt)));
                     else if (cmd === 't' || cmd === 'n' || cmd === 'နောက်') globalNums.forEach(n => AL.forEach(x => addMatch(x + n, amt)));
-                    else if (cmd === 'ht' || cmd === 'th' || cmd === 'ထိပ်နောက်') globalNums.forEach(n => { AL.forEach(x => addMatch(x + n, amt)); AL.forEach(x => addMatch(x + n, amt)); });
+                    else if (cmd === 'ht' || cmd === 'th' || cmd === 'ထိပ်နောက်') globalNums.forEach(n => { AL.forEach(x => { addMatch(n + x, amt); addMatch(x + n, amt); }); });
                     else if (cmd === 'p' || cmd === 'ပတ်') globalNums.forEach(n => AL.forEach(x => { addMatch(n + x, amt); if (n !== x) addMatch(x + n, amt); }));
                     
                         else if (cmd === 'k' || cmd === 'kp' || cmd === 'ခွေ') { 
@@ -2459,6 +2535,7 @@ function processStandardCommands(line, matches) {
     if (uniqueNums.size !== globalNums.length) {
         CustomConfirm.show(`⚠️ ခွေဂဏန်းတွင် ဂဏန်းထပ်နေပါသည် (${globalNums.join('')})။ ကျေးဇူးပြု၍ စာသားကို ကိုယ်တိုင်ပြင်ဆင်ပြီးမှ ပြန်ထည့်ပါ။`, () => {});
         window._hasDuplicateError = true; // 👈 Input Box မပျက်ဘဲ ဆက်ရှိနေစေရန်
+        window._lineDuplicateError = true;
         return;
     }
 
@@ -2988,68 +3065,97 @@ function processStandardCommands(line, matches) {
 // 🎤 Voice Input (Space Version - ဘေးတိုက်ဆက်သွားမည့်စနစ်)
 // =========================================
   function setupVoiceInput() {
-    if (!('webkitSpeechRecognition' in window)) {
-        alert("Mic မရပါ");
-        return;
-    }
-    const recognition = new webkitSpeechRecognition();
-    recognition.continuous = false; 
-    recognition.interimResults = false;
-    recognition.lang = 'my-MM'; 
     const btn = document.getElementById('btnVoice');
     const input = document.getElementById('rawInput');
+    if (!btn || !input) return;
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        btn.onclick = () => {
+            showAiStatus('⚠️ ဤ Browser/Device တွင် Voice Mic မထောက်ပံ့ပါ (Chrome နှင့် HTTPS ဖြင့် ဖွင့်သုံးပါ)။', true);
+        };
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.lang = 'my-MM';
     let isMicOn = false;
-    btn.onclick = () => {
-        if (isMicOn) {
-            isMicOn = false;
-            recognition.stop();
-            btn.innerText = "🎤";
-            btn.classList.remove('listening');
-            btn.style.background = "#e67e22";
-        } else {
-            isMicOn = true;
-            try {
-                recognition.start();
-                btn.innerText = "🛑 ပြောပါ..."; 
-                btn.classList.add('listening');
-                btn.style.background = "#e74c3c";
-            } catch (e) {
-                console.log("Mic Error: " + e);
-            }
-        }
-    };
-    recognition.onresult = (event) => {
-        let transcript = event.results[0][0].transcript;
-        // Undefined ဖြစ်ရင် ဘာမှဆက်မလုပ်ဘူး (ကာကွယ်ထားသည်)
-        if (!transcript) return; 
-        let convertedNum = convertBurmeseToNumber(transcript);
-        // Converted Result က undefined ဖြစ်နေရင်လည်း ဘာမှမလုပ်ဘူး
-        if (convertedNum === undefined || convertedNum === null) return;
-        // "ဆင်း" (Enter) ဖြစ်ခဲ့ရင်
-        if (convertedNum === '\n') {
-             input.value += '\n';
-        } 
-        else {
-             // စာရှိပြီးသားဆိုရင် Space ခြားပြီး ဆက်ရေးမယ် (Enter မဟုတ်ရင်)
-             // နောက်ဆုံးစာလုံးက Enter ဖြစ်နေရင် Space မခြားဘူး
-             let needsSpace = input.value && !input.value.endsWith('\n') && !input.value.endsWith(' ');
-             input.value += (needsSpace ? ' ' : '') + convertedNum;
-        }
-    };
-    recognition.onend = () => {
-        if (isMicOn) {
-            try { recognition.start(); } 
-            catch (e) { isMicOn = false; resetBtn(); }
-        } else { resetBtn(); }
-    };
-    recognition.onerror = (event) => {
-        if (event.error !== 'no-speech') { console.log("Error: " + event.error); }
-    };
+
     function resetBtn() {
+        isMicOn = false;
         btn.innerText = "🎤";
         btn.classList.remove('listening');
         btn.style.background = "#e67e22";
     }
+
+    btn.onclick = () => {
+        if (isMicOn) {
+            isMicOn = false;
+            try { recognition.stop(); } catch (e) {}
+            resetBtn();
+            showAiStatus('🎤 Voice ပိတ်လိုက်ပါပြီ။', false);
+        } else {
+            isMicOn = true;
+            try {
+                recognition.start();
+                btn.innerText = "🛑 ပြောပါ...";
+                btn.classList.add('listening');
+                btn.style.background = "#e74c3c";
+                showAiStatus('🎤 နားထောင်နေပါသည်... မြန်မာလို ပြောပါ။', false);
+            } catch (e) {
+                resetBtn();
+                showAiStatus('❌ Mic ဖွင့်၍ မရပါ: ' + e.message, true);
+            }
+        }
+    };
+
+    recognition.onresult = (event) => {
+        const lastIdx = event.results.length - 1;
+        const transcript = event.results[lastIdx] && event.results[lastIdx][0] ? event.results[lastIdx][0].transcript : '';
+        if (!transcript) return;
+        let convertedNum = convertBurmeseToNumber(transcript);
+        if (convertedNum === undefined || convertedNum === null || convertedNum === '') return;
+        if (convertedNum === '\n') {
+            input.value += '\n';
+        } else {
+            let needsSpace = input.value && !input.value.endsWith('\n') && !input.value.endsWith(' ');
+            input.value += (needsSpace ? ' ' : '') + convertedNum;
+        }
+        input.scrollTop = input.scrollHeight;
+        showAiStatus('🎤 ကြားရသည်: ' + transcript + ' → ' + convertedNum.replace(/\n/g, '[Enter]'), false);
+    };
+
+    recognition.onend = () => {
+        if (isMicOn) {
+            setTimeout(() => {
+                if (!isMicOn) return;
+                try { recognition.start(); }
+                catch (e) { resetBtn(); }
+            }, 150);
+        } else {
+            resetBtn();
+        }
+    };
+
+    recognition.onerror = (event) => {
+        const err = event.error;
+        if (err === 'no-speech' || err === 'aborted') {
+            return;
+        }
+        resetBtn();
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+            showAiStatus('⚠️ Mic ခွင့်ပြုချက် မရပါ။ Browser Settings ထဲတွင် Microphone ကို Allow လုပ်ပေးပါ (HTTPS လိုအပ်ပါသည်)။', true);
+        } else if (err === 'audio-capture') {
+            showAiStatus('⚠️ Microphone မတွေ့ပါ။', true);
+        } else if (err === 'network') {
+            showAiStatus('⚠️ Voice စနစ်အတွက် အင်တာနက် လိုအပ်ပါသည်။', true);
+        } else {
+            showAiStatus('❌ Voice Error: ' + err, true);
+        }
+    };
 }
 // 🔢 ဂဏန်းပြောင်းသည့် Function (Enter Command ပါဝင်သည်)
   function convertBurmeseToNumber(text) {
@@ -3175,58 +3281,180 @@ function processStandardCommands(line, matches) {
   document.addEventListener('DOMContentLoaded', (event) => {
     enableDragScroll();
 });
+  // =========================================
+  // 🔍 Camera Scan (Lens ပုံစံ) - ကင်မရာဖွင့်၊ ရိုက်၊ ချက်ချင်း AI ဖတ်
+  // =========================================
+  let camStream = null;
+  async function openCameraScan() {
+    closeCameraScan();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById('cameraFallbackInput').click();
+        return;
+    }
+    try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false
+        });
+    } catch (e) {
+        // Permission မရ / မထောက်ပံ့ရင် ဖုန်းရဲ့ camera app နဲ့ ရိုက်ခိုင်းမည်
+        document.getElementById('cameraFallbackInput').click();
+        return;
+    }
+    let ov = document.getElementById('camScanOverlay');
+    if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'camScanOverlay';
+        ov.style.cssText = 'position:fixed;inset:0;background:#000;z-index:10050;display:flex;flex-direction:column;';
+        ov.innerHTML =
+          '<video id="camScanVideo" autoplay playsinline muted style="flex:1;width:100%;min-height:0;object-fit:contain;background:#000;"></video>' +
+          '<div style="display:flex;gap:12px;padding:14px;justify-content:center;background:#111;">' +
+          '<button type="button" onclick="closeCameraScan()" style="padding:12px 18px;border:none;border-radius:10px;background:#555;color:#fff;font-size:16px;">ပိတ်</button>' +
+          '<button type="button" onclick="captureCameraScan()" style="padding:12px 28px;border:none;border-radius:10px;background:#16a085;color:#fff;font-size:18px;font-weight:bold;">📸 ရိုက်ပြီး ဖတ်မည်</button>' +
+          '</div>';
+        document.body.appendChild(ov);
+    }
+    ov.style.display = 'flex';
+    const v = document.getElementById('camScanVideo');
+    v.srcObject = camStream;
+    try { await v.play(); } catch (e) {}
+  }
+  function closeCameraScan() {
+    if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+    const ov = document.getElementById('camScanOverlay');
+    if (ov) ov.style.display = 'none';
+  }
+  function captureCameraScan() {
+    const v = document.getElementById('camScanVideo');
+    if (!v || !v.videoWidth) { alert('ကင်မရာ မအသင့်ဖြစ်သေးပါ၊ ခဏစောင့်ပါ။'); return; }
+    const c = document.createElement('canvas');
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    c.toBlob(blob => {
+        closeCameraScan();
+        if (!blob) { alert('ပုံယူ၍ မရပါ'); return; }
+        const file = new File([blob], 'camera.jpg', { type: 'image/jpeg' });
+        scanImage({ files: [file], value: '' });   // scanImage ကို ပြန်သုံးသည်
+    }, 'image/jpeg', 0.9);
+  }
+
+  // ပုံကို အရွယ်လျှော့ပြီး base64 (JPEG) သို့မဟုတ် Canvas ပြောင်းပေးသည်
+  function imageToResizedCanvas(file, maxSide) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            resolve(c);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('ပုံဖွင့်၍ မရပါ')); };
+        img.src = url;
+    });
+  }
+  async function imageToBase64Resized(file, maxSide, quality = 0.75) {
+    const c = await imageToResizedCanvas(file, maxSide);
+    return c.toDataURL('image/jpeg', quality).split(',')[1];
+  }
+  function appendScannedLines(inputArea, linesText) {
+    const existing = inputArea.value.trim();
+    inputArea.value = existing ? (existing + '\n' + linesText) : linesText;
+    inputArea.scrollTop = inputArea.scrollHeight;
+  }
+  async function runTesseractFallback(file, inputArea, originalPlaceholder) {
+    if (typeof Tesseract === 'undefined') {
+        showAiStatus('❌ Offline ဖြစ်နေသောကြောင့် Tesseract OCR ကို ဖွင့်၍ မရပါ။', true);
+        inputArea.placeholder = originalPlaceholder;
+        return;
+    }
+    try {
+        showAiStatus('🔍 Tesseract ဖြင့် ပုံဖတ်နေပါသည်...', false);
+        inputArea.placeholder = "🚀 Tesseract ဖြင့် ဖတ်နေသည်...";
+        if (ocrWorker === null) {
+            showAiStatus('⏳ ပထမဆုံးအကြိမ်မို့ မြန်မာစာ OCR ဖိုင် ဒေါင်းလုပ်ဆွဲနေပါသည်...', false);
+            ocrWorker = await Tesseract.createWorker('eng+mya', 1, {
+                logger: m => {
+                    if (m.status === 'recognizing text') {
+                        const p = Math.round(m.progress * 100);
+                        inputArea.placeholder = `👀 စာဖတ်နေသည်... ${p}%`;
+                        showAiStatus(`👀 စာဖတ်နေသည်... ${p}%`, false);
+                    } else if (m.status === 'loading tesseract core') {
+                        inputArea.placeholder = "🔧 အင်ဂျင် စက်နှိုးနေသည်...";
+                    }
+                }
+            });
+        }
+        const canvas = await imageToResizedCanvas(file, 1400);
+        const { data: { text } } = await ocrWorker.recognize(canvas);
+        const cleanLines = text
+            .split(/\r?\n/)
+            .map(l => l.replace(/[^0-9a-zA-Z\u1000-\u109f\s]/g, ' ').replace(/\s+/g, ' ').trim())
+            .filter(Boolean);
+        if (cleanLines.length === 0) {
+            showAiStatus('⚠️ ပုံထဲတွင် စာများ မတွေ့ပါ (သို့) ပုံမရှင်းပါ။', true);
+        } else {
+            appendScannedLines(inputArea, cleanLines.join('\n'));
+            showAiStatus('✅ Scan ဖတ်ပြီးပါပြီ။ စစ်ဆေးပြီး Submit နှိပ်ပါ။', false);
+        }
+    } catch (err) {
+        ocrWorker = null;
+        showAiStatus('❌ Scan Error: ' + err.message, true);
+    } finally {
+        inputArea.placeholder = originalPlaceholder;
+    }
+  }
   async function scanImage(input) {
-    // ၁။ ဖိုင်ရွေးပြီးကြောင်း စစ်ဆေးခြင်း
     if (!input.files || !input.files[0]) {
-        return; // မရွေးရင် ဘာမှမလုပ်ပါ
+        return;
     }
     const file = input.files[0];
     const inputArea = document.getElementById('rawInput');
     const originalPlaceholder = inputArea.placeholder;
-    inputArea.value = "";
-    inputArea.placeholder = "🚀 စနစ်စတင်နေပါသည် (မြန်မာ+ဂဏန်း)...";
+    inputArea.placeholder = "🤖 AI ဖြင့် ပုံဖတ်နေသည်...";
+    showAiStatus('🤖 AI ဖြင့် ပုံဖတ်နေပါသည်... (ခဏစောင့်ပါ)', false);
+
     try {
-        // ၂။ Worker မရှိသေးရင် အသစ်ဆောက်မယ် (ရှိပြီးရင် အဟောင်းပြန်သုံးမယ်)
-        if (ocrWorker === null) {
-            alert("⏳ ပထမဆုံးအကြိမ်မို့ မြန်မာစာဖိုင် ဒေါင်းလုပ်ဆွဲနေပါသည်...\n(အနည်းငယ် ကြာနိုင်ပါသည်)");
-            ocrWorker = await Tesseract.createWorker('eng+mya', 1, {
-                logger: m => {
-                    console.log(m);
-                    if (m.status === 'recognizing text') {
-                        const p = Math.round(m.progress * 100);
-                        inputArea.placeholder = `👀 စာဖတ်နေသည်... ${p}%`;
-                    } else if (m.status === 'loading tesseract core') {
-                        inputArea.placeholder = "🔧 အင်ဂျင် စက်နှိုးနေသည်...";
-                    } else {
-                        inputArea.placeholder = "⏳ " + m.status + "...";
-                    }
-                }
+        const b64 = await imageToBase64Resized(file, 1024, 0.75);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 25000);
+        let res;
+        try {
+            res = await fetch(getAiWorkerUrl() + '/api/parse-2d', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: controller.signal,
+                body: JSON.stringify({ imageBase64: b64, mimeType: 'image/jpeg' })
             });
-        } else {
-            // ရှိပြီးသားဆိုရင် တန်းဖတ်မယ် (Alert မပြတော့ဘူး)
-            inputArea.placeholder = "⚡ ချက်ချင်း ဖတ်နေပါသည်...";
+        } finally {
+            clearTimeout(timer);
         }
-        // ၃။ စာဖတ်ခြင်း
-        const { data: { text } } = await ocrWorker.recognize(file);
-        // ၄။ သန့်ရှင်းရေးလုပ်ခြင်း
-        let cleanText = text.replace(/[^0-9a-zA-Z\u1000-\u109f\s]/g, ' '); 
-        cleanText = cleanText.replace(/^\s*[\r\n]/gm, ""); 
-        cleanText = cleanText.replace(/\s+/g, ' ').trim();
-        if (cleanText.length === 0) {
-            alert("⚠️ စာများ မတွေ့ပါ (သို့) ပုံမရှင်းပါ။");
+        const data = await res.json();
+        if (res.ok && data.ok && Array.isArray(data.normalized_lines) && data.normalized_lines.length) {
+            appendScannedLines(inputArea, data.normalized_lines.join('\n'));
             inputArea.placeholder = originalPlaceholder;
-        } else {
-            inputArea.value = cleanText;
-            inputArea.placeholder = originalPlaceholder;
+            const noteMsg = data.notes ? (' | မှတ်ချက်: ' + data.notes) : '';
+            showAiStatus('✅ AI ဖြင့် ပုံဖတ်ပြီးပါပြီ။ စစ်ဆေးပြီး Submit နှိပ်ပါ။' + noteMsg, false);
+            input.value = '';
+            return;
         }
-    } catch (err) {
-        alert("❌ Error:\n" + err.message);
+        throw new Error(data.error || ('HTTP ' + res.status));
+    } catch (aiErr) {
+        console.warn('AI image parse error:', aiErr);
         inputArea.placeholder = originalPlaceholder;
-        // Error တက်ရင် Worker ပျက်သွားနိုင်လို့ Reset ချမယ်
-        ocrWorker = null; 
+        const errText = aiErr.name === 'AbortError'
+            ? 'AI စစ်ဆေးချိန် ကျော်လွန်သွားပါသည် (Timeout)'
+            : aiErr.message;
+        showAiStatus('⚠️ AI ဖတ်၍ မရပါ: ' + errText, true);
+        CustomConfirm.show(
+            `❌ AI ဖြင့် ပုံဖတ်၍ မရပါ:\n${errText}\n\nTesseract (Offline Scan) ဖြင့် ဆက်ဖတ်မလား?`,
+            () => { runTesseractFallback(file, inputArea, originalPlaceholder); }
+        );
     }
-    // နောက်တစ်ခါ ပြန်ရွေးလို့ရအောင် Value ရှင်းမည်
-    input.value = ''; 
+    input.value = '';
 }
 // =========================================
 // App စဖွင့်ချိန် (Window Load) - တစ်နေရာတည်း ရှိရမည်
@@ -4532,7 +4760,7 @@ function copySplitOverLimitText2() {
             
             winnersHtml += `<div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #eee; padding: 4px 0; align-items: center;">
                 <span style="font-weight: bold; color: #1a73e8;">👤 ${c.name}</span>
-                <span style="color: #333;">ထိုးငွေ: <b style="color: #d9534f;">${totalWinAmt.toLocaleString()}</b> | ရရန်: <b style="color: #2e7d32;">${payout.toLocaleString()}</b></span>
+                <span style="color: #333;">P: <b style="color: #d9534f;">${totalWinAmt.toLocaleString()}</b> | <b style="color: #2e7d32;">${payout.toLocaleString()}</b></span>
             </div>`;
         }
     });
@@ -4548,6 +4776,7 @@ function copySplitOverLimitText2() {
 // Custom Confirmation Helper Object (Updated Fix)
 // Custom Confirmation Helper Object (Fixed for Mobile & PC)
 const CustomConfirm = {
+    _queue: [],
     show(message, onYes) {
         const modal = document.getElementById('customConfirm');
         const msgEl = document.getElementById('confirmMessage');
@@ -4561,25 +4790,34 @@ const CustomConfirm = {
             return;
         }
 
+        // Modal ပွင့်နေဆဲဆိုရင် နောက်တစ်ခုကို တန်းစီထားမယ် (တစ်ခုက တစ်ခုကို မဖုံးအောင်)
+        if (modal.style.display === 'flex') {
+            this._queue.push([message, onYes]);
+            return;
+        }
+
         msgEl.innerText = message;
         modal.style.display = 'flex';
-        modal.style.zIndex = '999999'; // အပေါ်ဆုံးသို့ ရောက်စေရန်
+        modal.style.zIndex = '999999';
 
-        // ခလုတ်ဟောင်းများ၏ လုပ်ဆောင်ချက်များကို ရှင်းလင်းခြင်း
-        yesBtn.onclick = null;
-        noBtn.onclick = null;
+        const closeAndNext = () => {
+            // onYes ထဲက modal အသစ်ပွင့်သွားရင် (display flex) queue မထုတ်သေးဘူး
+            if (modal.style.display === 'flex') return;
+            const nxt = CustomConfirm._queue.shift();
+            if (nxt) CustomConfirm.show(nxt[0], nxt[1]);
+        };
 
-        // သေချာသည် (Yes) နှိပ်သည့်အခါ
         yesBtn.onclick = function() {
             modal.style.display = 'none';
             if (typeof onYes === 'function') {
-                onYes();
+                try { onYes(); } catch (e) { console.error(e); }
             }
+            closeAndNext();
         };
 
-        // မလုပ်ပါ (No) နှိပ်သည့်အခါ
         noBtn.onclick = function() {
             modal.style.display = 'none';
+            closeAndNext();
         };
     }
 };
@@ -4658,5 +4896,199 @@ const CustomConfirm = {
 
 </div>
 
+
+<div id="aiWorkerModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.65); z-index:10002; justify-content:center; align-items:center;">
+  <div style="background:white; padding:20px; border-radius:12px; width:90%; max-width:380px; box-shadow:0 10px 25px rgba(0,0,0,0.4);">
+    <h3 style="margin:0 0 10px; color:#0f172a; font-size:17px;">⚙️ AI Worker Settings</h3>
+    <p style="margin:0 0 10px; color:#475569; font-size:13px;">Cloudflare Worker URL ကို ထည့်သွင်းပါ-</p>
+    <input id="aiWorkerUrlInput" type="url" placeholder="https://super-bar-feb8.sback0065.workers.dev" style="width:100%; box-sizing:border-box; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; margin-bottom:10px;">
+    <div id="aiModalTestMsg" style="font-size:12px; margin-bottom:12px; color:#334155; min-height:16px;"></div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" onclick="testAiWorkerHealth()" style="flex:1; padding:10px; background:#0ea5e9; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">စမ်းသပ်မည်</button>
+      <button type="button" onclick="saveAiWorkerUrl()" style="flex:1; padding:10px; background:#16a34a; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">သိမ်းမည်</button>
+      <button type="button" onclick="closeAiWorkerModal()" style="padding:10px 14px; background:#cbd5e1; color:#0f172a; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">ပိတ်</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function getAiWorkerUrl() {
+  return (localStorage.getItem('ai_2d_worker_url') || 'https://super-bar-feb8.sback0065.workers.dev').trim().replace(/\/+$/, '');
+}
+
+function showAiStatus(msg, isError) {
+  const el = document.getElementById('aiStatusMsg');
+  if (!el) return;
+  el.style.display = 'block';
+  el.style.background = isError ? '#fee2e2' : '#e0f2fe';
+  el.style.color = isError ? '#b91c1c' : '#0369a1';
+  el.textContent = msg;
+}
+
+function configureAiWorkerUrl() {
+  const modal = document.getElementById('aiWorkerModal');
+  const input = document.getElementById('aiWorkerUrlInput');
+  const msg = document.getElementById('aiModalTestMsg');
+  if (input) input.value = getAiWorkerUrl();
+  if (msg) msg.textContent = '';
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeAiWorkerModal() {
+  const modal = document.getElementById('aiWorkerModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function saveAiWorkerUrl() {
+  const input = document.getElementById('aiWorkerUrlInput');
+  const val = input ? input.value.trim().replace(/\/+$/, '') : '';
+  if (!val) {
+    const msg = document.getElementById('aiModalTestMsg');
+    if (msg) { msg.style.color = '#b91c1c'; msg.textContent = 'URL ထည့်ပေးပါ။'; }
+    return;
+  }
+  localStorage.setItem('ai_2d_worker_url', val);
+  closeAiWorkerModal();
+  showAiStatus('✅ AI Worker URL သိမ်းဆည်းပြီးပါပြီ: ' + val, false);
+}
+
+async function testAiWorkerHealth() {
+  const input = document.getElementById('aiWorkerUrlInput');
+  const msg = document.getElementById('aiModalTestMsg');
+  const val = (input ? input.value : getAiWorkerUrl()).trim().replace(/\/+$/, '');
+  if (!val) return;
+  if (msg) { msg.style.color = '#334155'; msg.textContent = 'စစ်ဆေးနေသည်...'; }
+  try {
+    const res = await fetch(val + '/api/health');
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      if (msg) { msg.style.color = '#15803d'; msg.textContent = '✅ ချိတ်ဆက်မှု အောင်မြင်ပါသည်!'; }
+    } else {
+      throw new Error(data.error || ('HTTP ' + res.status));
+    }
+  } catch (err) {
+    if (msg) { msg.style.color = '#b91c1c'; msg.textContent = '❌ မအောင်မြင်ပါ: ' + err.message; }
+  }
+}
+
+async function parseMessyTextWithAI() {
+  const field = document.getElementById('rawInput');
+  const btn = document.getElementById('btnAiParse');
+  const text = field ? field.value.trim() : '';
+  if (!text) {
+    showAiStatus('⚠️ စာရင်း အရင်ထည့်ပါ။', true);
+    return;
+  }
+
+  const workerUrl = getAiWorkerUrl();
+  const oldLabel = btn ? btn.textContent : '🤖 AI';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳...';
+  }
+  showAiStatus('🤖 AI Agent ဖြင့် စာရင်းခွဲထုတ်နေသည်...', false);
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    let res;
+    try {
+      res = await fetch(workerUrl + '/api/parse-2d', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({ text })
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || ('HTTP ' + res.status));
+    }
+
+    if (Array.isArray(data.normalized_lines) && data.normalized_lines.length) {
+      field.value = data.normalized_lines.join('\n');
+      field.focus();
+      const noteMsg = data.notes ? (' | မှတ်ချက်: ' + data.notes) : '';
+      showAiStatus('✅ AI ခွဲထုတ်ပြီးပါပြီ။ စစ်ဆေးပြီး Submit နှိပ်ပါ။' + noteMsg, false);
+    } else {
+      showAiStatus('⚠️ AI မှ စာရင်းခွဲထုတ်၍ မရပါ။', true);
+    }
+  } catch (err) {
+    showAiStatus('❌ AI စာရင်းခွဲရာတွင် အမှားရှိနေသည်: ' + err.message, true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = oldLabel;
+    }
+  }
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const res = String(reader.result || '');
+      const idx = res.indexOf(',');
+      resolve(idx >= 0 ? res.slice(idx + 1) : res);
+    };
+    reader.onerror = () => reject(new Error('ဖိုင်ဖတ်၍ မရပါ'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function parseAudioWithAI(input) {
+  if (!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  const field = document.getElementById('rawInput');
+  const btn = document.getElementById('btnAudioFile');
+  if (file.size > 10 * 1024 * 1024) {
+    showAiStatus('⚠️ အသံဖိုင်အရွယ် 10MB ထက် ကြီးနေပါသည်။ ပိုတိုသောဖိုင် ထည့်ပေးပါ။', true);
+    input.value = '';
+    return;
+  }
+  const oldLabel = btn ? btn.textContent : '🎧';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+  showAiStatus('🎧 အသံဖိုင်ကို AI ဖြင့် နားထောင်ခွဲထုတ်နေသည်... (ခဏစောင့်ပါ)', false);
+
+  try {
+    const b64 = await fileToBase64(file);
+    const audioMimeType = file.type || 'audio/mp3';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    let res;
+    try {
+      res = await fetch(getAiWorkerUrl() + '/api/parse-2d', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({ audioBase64: b64, audioMimeType })
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || ('HTTP ' + res.status));
+    }
+    if (Array.isArray(data.normalized_lines) && data.normalized_lines.length) {
+      appendScannedLines(field, data.normalized_lines.join('\n'));
+      field.focus();
+      const noteMsg = data.notes ? (' | မှတ်ချက်: ' + data.notes) : '';
+      showAiStatus('✅ အသံဖိုင် ဖတ်ပြီးပါပြီ။ စစ်ဆေးပြီး Submit နှိပ်ပါ။' + noteMsg, false);
+    } else {
+      showAiStatus('⚠️ အသံဖိုင်ထဲမှ စာရင်းခွဲထုတ်၍ မရပါ။', true);
+    }
+  } catch (err) {
+    const errText = err.name === 'AbortError' ? 'AI စစ်ဆေးချိန် ကျော်လွန်သွားပါသည် (Timeout)' : err.message;
+    showAiStatus('❌ အသံဖိုင် ဖတ်ရာတွင် အမှားရှိနေသည်: ' + errText, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+    input.value = '';
+  }
+}
+
+</script>
 </body>
 </html>
