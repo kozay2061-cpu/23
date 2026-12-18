@@ -32,20 +32,21 @@
             gap: 8px;
         }
 
-        /* Number Grid */
-        .number-grid { 
-    flex: 1.5; 
-    padding: 3px !important; 
-    overflow: hidden !important; 
-    display: grid; 
-    grid-template-columns: repeat(10, 1fr) !important; 
-    grid-template-rows: repeat(10, 1fr) !important; /* အတန်း ၁၀ လိုင်း အညီအမျှ အပြည့်ဆံ့စေရန် ဖိအားပေးခြင်း */
-    gap: 2px !important; 
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    min-height: 0 !important; /* Flex container အတွင်း အကွက်များ ညှစ်ဝင်သွားစေရန် */
-}
+        /* Number Grid (Compact height so input stays visible) */
+        .number-grid {
+            flex: none !important;
+            height: 250px;
+            padding: 3px !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            display: grid;
+            grid-template-columns: repeat(10, 1fr) !important;
+            grid-template-rows: repeat(10, minmax(22px, 1fr)) !important;
+            gap: 2px !important;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
 
         /* Header Buttons */
         .left-header { 
@@ -102,30 +103,31 @@
         }
         .grid-tab-btn.active { background: #3498db; color: white; }
         
-        .num-box { 
-    border: 1px solid #ddd; 
-    border-radius: 3px; 
-    padding: 0px !important; /* အကွက်ရဲ့ အပေါ်/အောက် အထူအပါးကို လုံးဝ ပပျောက်စေပြီး အကျဉ်းဆုံးဖြစ်စေရန် */
-    text-align: center; 
-    background: #f8f9fa; 
-    cursor: pointer; 
-    position: relative; 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100% !important; 
-}
+        .num-box {
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            padding: 1px 0 !important;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 0;
+            overflow: hidden;
+        }
         .num-box:hover { background: #e9ecef; }
         .num-box.has-data { background-color: #d4edda; border-color: #28a745; }
         .num-box.winning { background-color: #f1c40f !important; border-color: #f39c12 !important; box-shadow: 0 0 8px #f1c40f; z-index: 5; }
         .num-box.twat-highlight { background-color: #ffbe76 !important; border-color: #f0932b !important; color: #000 !important; box-shadow: 0 0 5px #ffbe76; }
         .num-box.custom-limit-style { border: 2px dashed #e67e22 !important; }
-        .num-val { display: block; font-weight: bold; font-size: 13px; color: #333; line-height: 1.3;}
-        .amt-val { display: block; color: #27ae60; font-size: 12px; font-weight: bold; line-height: 1.3; }
+        .num-val { display: block; font-weight: bold; font-size: 10px; color: #333; line-height: 1.1; }
+        .amt-val { display: block; color: #27ae60; font-size: 9px; font-weight: bold; line-height: 1.1; }
 
         /* Status Bar */
-        .status-area { background: white; padding: 12px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .status-area { background: white; padding: 8px 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); flex-shrink: 0; }
         .status-bar { display: flex; gap: 8px; }
         .status-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .status-col label { font-size: 12px; font-weight: bold; color: #7f8c8d; margin-bottom: 3px; white-space: nowrap; }
@@ -144,12 +146,18 @@
         .settings-icon { font-size: 20px; cursor: pointer; border: none; background: none; transition: 0.3s; }
         .settings-icon:hover { transform: rotate(45deg); }
 
-        .bottom-section { flex: 1; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
-        .history-section { flex: 1; display: flex; flex-direction: column; background: white; border: 1px solid #ccc; border-radius: 8px; min-height: 120px; overflow: hidden; }
-        .history-header { display: flex; justify-content: space-between; align-items: center; background: #FEE685; padding: 8px 12px; font-size: 14px; font-weight: bold; }
-        .history-list { flex: 1; overflow-y: auto; padding: 5px; }
+        .bottom-section { flex: none; display: flex; flex-direction: column; gap: 6px; }
+        .history-section { flex: none; display: flex; flex-direction: column; background: white; border: 1px solid #ccc; border-radius: 8px; height: 220px; overflow: hidden; }
+        .history-header { flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; background: #FEE685; padding: 8px 12px; font-size: 14px; font-weight: bold; }
+        .history-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 5px; }
         .history-item { border-bottom: 1px solid #f1f1f1; padding: 8px 10px; cursor: pointer; font-size: 13px; white-space: pre-wrap; line-height: 1.4; transition: 0.2s; }
         .history-item:hover { background: #f8f9fa; }
+        @keyframes histGlow3D {
+            from { box-shadow: 0 0 4px 1px rgba(255,214,0,0.55), inset 0 0 6px rgba(255,214,0,0.35); }
+            to   { box-shadow: 0 0 14px 4px rgba(255,214,0,0.95), inset 0 0 12px rgba(255,214,0,0.6); }
+        }
+        .history-item.hist-win { background: #fff8c4; border-left: 5px solid #ff9800; font-weight: bold; animation: histGlow3D 1.2s ease-in-out infinite alternate; position: relative; z-index: 1; }
+        .history-item.hist-win::after { content: attr(data-win); display: block; margin-top: 4px; color: #e65100; font-size: 12px; }
         .history-item.selected { background-color: #ffcccc; border-left: 5px solid #c0392b; font-weight: bold; }
 
         /* Quick Amount Buttons Bar */
@@ -194,13 +202,14 @@
             border: 2px solid #3498db; 
             border-radius: 8px; 
             font-size: 15px; 
-            resize: none; 
-            height: 60px;   
-            min-height: 50px; 
-            max-height: 120px;
+            resize: vertical; 
+            height: 100px;   
+            min-height: 80px; 
+            max-height: 280px;
             overflow-y: auto; 
+            -webkit-overflow-scrolling: touch;
             outline: none; 
-            transition: 0.2s;
+            transition: border-color 0.2s;
         }
         #mainInput:focus { border-color: #2980b9; box-shadow: 0 0 5px rgba(52, 152, 219, 0.3); }
 
@@ -273,6 +282,7 @@
         .shortcut-item { display: flex; justify-content: space-between; align-items: center; padding: 6px; background: white; border-radius: 4px; margin-bottom: 4px; font-size: 12px; }
         .shortcut-delete-btn { color: #e74c3c; border: none; background: none; cursor: pointer; font-size: 16px; }
     </style>
+<script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
 </head>
 <body>
 <div class="main-container">
@@ -283,7 +293,7 @@
         <button class="btn-header btn-blue" onclick="copyUserCopy()"><i class="fas fa-file-alt"></i> User</button>
         <button class="btn-header btn-red" onclick="copyATinCopy()"><i class="fas fa-share-square"></i> A Tin</button>
         <button class="btn-header btn-dark" onclick="exportImage()"><i class="fas fa-chart-bar"></i> P/L Img</button>
-        <button onclick="location.href='2d.html'" style="background-color: #4CAF50; color: white; padding: 8px 15px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;"> 2D သို့</button>
+        <button class="btn-header" onclick="location.href='2d.html'" style="background-color: #4CAF50;">👉 2D သို့</button>
 
         <div style="grid-column: 1 / -1; background: #2c3e50; color: #f1c40f; padding: 6px 12px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; border: 1px solid #f1c40f; margin-top: 2px;">
             <span style="font-size: 13px; color: #bdc3c7;">TOTAL</span>
@@ -375,7 +385,19 @@
                 <button title="Paste Clipboard" class="btn-icon-action btn-paste" onclick="pasteClipboard()"><i class="fas fa-paste"></i></button>
             </div>
             <button id="enterBtn" onclick="processInput()">Enter</button>
+            <button type="button" onclick="preview3D()" style="background:#607d8b;color:#fff;border:none;border-radius:8px;padding:0 10px;font-weight:bold;cursor:pointer;" title="မသွင်းခင် ကြိုကြည့်မည်">👁️</button>
         </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+            <button id="btnAiParse3d" type="button" onclick="parseMessyTextWithAI3D()" style="flex:1; min-width:70px; height:36px; background:#0ea5e9; color:white; border:none; border-radius:6px; font-weight:bold; font-size:13px; cursor:pointer;" title="AI ဖြင့် 3D စာရင်းခွဲမည်">🤖 AI</button>
+            <button type="button" onclick="configureAiWorkerUrl3D()" style="width:40px; height:36px; background:#475569; color:white; border:none; border-radius:6px; font-size:15px; cursor:pointer;" title="AI Worker URL ပြင်မည်">⚙️</button>
+            <button type="button" onclick="document.getElementById('scanInput3d').click()" style="width:52px; height:36px; background:#8e44ad; color:white; border:none; border-radius:6px; font-size:16px; cursor:pointer;" title="ပုံရွေးပြီး Scan ဖတ်မည်">📷</button>
+            <input type="file" id="scanInput3d" accept="image/*" style="display:none;" onchange="scanImage3D(this)">
+            <button type="button" onclick="openCameraScan3D()" style="width:46px; height:36px; background:#16a085; color:white; border:none; border-radius:6px; font-size:16px; cursor:pointer;" title="Camera ဖြင့် တိုက်ရိုက်ဖတ်">🔍</button>
+            <input type="file" id="cameraFallbackInput3d" accept="image/*" capture="environment" style="display:none;" onchange="scanImage3D(this)">
+            <button id="btnAudioFile3d" type="button" onclick="document.getElementById('audioFileInput3d').click()" style="width:46px; height:36px; background:#9b59b6; color:white; border:none; border-radius:6px; font-size:16px; cursor:pointer;" title="အသံဖိုင် (MP3/M4A/WAV/OGG) ထည့်ဖတ်မည်">🎧</button>
+            <input type="file" id="audioFileInput3d" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.webm" style="display:none;" onchange="parseAudioWithAI3D(this)">
+        </div>
+        <div id="aiStatusMsg3d" style="display:none; margin-top:6px; padding:8px 10px; border-radius:6px; font-size:12px; background:#e0f2fe; color:#0369a1; font-weight:600; white-space:pre-line;"></div>
     </div>
 
     <!-- Bottom Action Buttons -->
@@ -511,6 +533,11 @@
             <h3 style="margin: 0;">📜 Saved Backups</h3>
             <button onclick="document.getElementById('historyModal').style.display='none'" style="background: none; border: none; font-size: 20px; cursor: pointer;">&times;</button>
         </div>
+        <div style="display:flex; gap:8px; padding:8px 0; border-bottom:1px solid #eee;">
+            <button type="button" onclick="exportBackup3D()" style="flex:1; padding:8px; background:#27ae60; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:12px; cursor:pointer;">📤 Export (.json)</button>
+            <button type="button" onclick="document.getElementById('importFile3d').click()" style="flex:1; padding:8px; background:#2980b9; color:#fff; border:none; border-radius:6px; font-weight:bold; font-size:12px; cursor:pointer;">📥 Import (.json)</button>
+            <input type="file" id="importFile3d" accept=".json,application/json" style="display:none;" onchange="importBackup3D(this)">
+        </div>
         <div id="historyListContainer" style="flex: 1; overflow-y: auto; padding: 10px 0;"></div>
         <button onclick="document.getElementById('historyModal').style.display='none'" class="btn-modal btn-modal-cancel">Close</button>
     </div>
@@ -530,11 +557,45 @@
 
 <script>
   // Custom Confirm အတွက် Helper Function (Async/Await ဖြင့် တစ်ကြိမ်တည်း အဖြေတောင်းရန်)
+    function showCustomAlert(title, message) {
+        return new Promise((resolve) => {
+            const modal = document.getElementById('customConfirmModal');
+            const msgEl = document.getElementById('customConfirmMessage');
+            document.getElementById('customConfirmTitle').innerText = title;
+            msgEl.innerText = message;
+            msgEl.style.textAlign = 'left';
+            msgEl.style.whiteSpace = 'pre-line';
+            modal.style.display = 'flex';
+
+            const okBtn = document.getElementById('customConfirmOkBtn');
+            const cancelBtn = document.getElementById('customConfirmCancelBtn');
+            const newOkBtn = okBtn.cloneNode(true);
+            const newCancelBtn = cancelBtn.cloneNode(true);
+            okBtn.parentNode.replaceChild(newOkBtn, okBtn);
+            cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
+
+            newCancelBtn.style.display = 'none';
+            newOkBtn.innerText = 'နားလည်ပါပြီ';
+            newOkBtn.style.background = '#e67e22';
+
+            newOkBtn.onclick = () => {
+                modal.style.display = 'none';
+                newCancelBtn.style.display = '';
+                newOkBtn.innerText = 'သေချာပါတယ်';
+                newOkBtn.style.background = '#e74c3c';
+                msgEl.style.textAlign = '';
+                resolve(true);
+            };
+        });
+    }
+
     function showCustomConfirm(title, message) {
         return new Promise((resolve) => {
             const modal = document.getElementById('customConfirmModal');
+            const msgEl = document.getElementById('customConfirmMessage');
             document.getElementById('customConfirmTitle').innerText = title;
-            document.getElementById('customConfirmMessage').innerText = message;
+            msgEl.innerText = message;
+            msgEl.style.textAlign = '';
             modal.style.display = 'flex';
 
             const okBtn = document.getElementById('customConfirmOkBtn');
@@ -545,6 +606,10 @@
             const newCancelBtn = cancelBtn.cloneNode(true);
             okBtn.parentNode.replaceChild(newOkBtn, okBtn);
             cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
+
+            newCancelBtn.style.display = '';
+            newOkBtn.innerText = 'သေချာပါတယ်';
+            newOkBtn.style.background = '#e74c3c';
 
             newOkBtn.onclick = () => {
                 modal.style.display = 'none';
@@ -558,6 +623,7 @@
         });
   }
     // --- ==== LOGIC SECTION ==== ---
+    const BIG_AMOUNT_WARN_3D = 30000;
     const TRIPLE_NUMBERS = ['000','111','222','333','444','555','666','777','888','999'];
     let allLedgerData = {}, allHistoryBatches = {}, shortcuts = {}, customLimits = {};
     
@@ -615,18 +681,39 @@
             recognition = new SpeechRecognition();
             recognition.continuous = false;
             recognition.interimResults = false;
-            recognition.lang = 'my-MM'; // Default Myanmar Speech
+            recognition.maxAlternatives = 1;
+            recognition.lang = 'my-MM';
 
             recognition.onresult = (event) => {
-                const transcript = event.results[0][0].transcript;
-                const input = document.getElementById('mainInput');
-                input.value += (input.value ? " " : "") + transcript;
+                const lastIdx = event.results.length - 1;
+                const transcript = event.results[lastIdx] && event.results[lastIdx][0] ? event.results[lastIdx][0].transcript : '';
+                if (transcript) {
+                    const input = document.getElementById('mainInput');
+                    const converted = convertBurmeseToNumber3D(transcript);
+                    if (converted === '\n') {
+                        input.value += '\n';
+                    } else if (converted) {
+                        input.value += (input.value && !input.value.endsWith('\n') && !input.value.endsWith(' ') ? " " : "") + converted;
+                    }
+                    input.scrollTop = input.scrollHeight;
+                    showAiStatus3D('🎤 ကြားရသည်: ' + transcript + ' → ' + (converted === '\n' ? '[Enter]' : converted), false);
+                }
                 stopRecordingState();
             };
 
             recognition.onerror = (event) => {
-                console.warn("Speech recognition error", event.error);
+                const err = event.error;
                 stopRecordingState();
+                if (err === 'no-speech' || err === 'aborted') return;
+                if (err === 'not-allowed' || err === 'service-not-allowed') {
+                    showAiStatus3D('⚠️ Mic ခွင့်ပြုချက် မရပါ။ Browser Settings ထဲတွင် Microphone ကို Allow လုပ်ပေးပါ (HTTPS လိုအပ်ပါသည်)။', true);
+                } else if (err === 'audio-capture') {
+                    showAiStatus3D('⚠️ Microphone မတွေ့ပါ။', true);
+                } else if (err === 'network') {
+                    showAiStatus3D('⚠️ Voice စနစ်အတွက် အင်တာနက် လိုအပ်ပါသည်။', true);
+                } else {
+                    showAiStatus3D('❌ Voice Error: ' + err, true);
+                }
             };
 
             recognition.onend = () => {
@@ -637,19 +724,22 @@
 
     function toggleSpeechRecognition() {
         if (!recognition) {
-            alert("သင့် Browser သည် Voice Input ကို မထောက်ပံ့ပါခင်ဗျာ (Chrome သုံးပေးပါ)");
+            showAiStatus3D('⚠️ ဤ Browser/Device တွင် Voice Mic မထောက်ပံ့ပါ (Chrome နှင့် HTTPS ဖြင့် ဖွင့်သုံးပါ)။', true);
             return;
         }
         if (isRecording) {
-            recognition.stop();
+            try { recognition.stop(); } catch (e) {}
             stopRecordingState();
+            showAiStatus3D('🎤 Voice ပိတ်လိုက်ပါပြီ။', false);
         } else {
             try {
                 recognition.start();
                 isRecording = true;
                 document.getElementById('micBtn').classList.add('recording');
+                showAiStatus3D('🎤 နားထောင်နေပါသည်... မြန်မာလို ပြောပါ။', false);
             } catch (e) {
-                console.error(e);
+                stopRecordingState();
+                showAiStatus3D('❌ Mic ဖွင့်၍ မရပါ: ' + e.message, true);
             }
         }
     }
@@ -669,10 +759,14 @@
                     input.value += (input.value ? "\n" : "") + text;
                 }
             }).catch(() => {
-                alert("Clipboard ဖတ်ခွင့် ပိတ်ထားပါသည်။");
+                const input = document.getElementById('mainInput');
+                if (input) input.focus();
+                showAiStatus3D('⚠️ WebView တွင် Clipboard အလိုအလျောက် ဖတ်ခွင့်ပိတ်ထားပါသည်။ Input Box ကို ဖိနှိပ်ပြီး Paste လုပ်နိုင်ပါသည်။', true);
             });
         } else {
-            alert("Clipboard ကို ဖတ်၍မရပါခင်ဗျာ။");
+            const input = document.getElementById('mainInput');
+            if (input) input.focus();
+            showAiStatus3D('⚠️ Input Box ကို ဖိနှိပ်ပြီး Paste လုပ်နိုင်ပါသည်။', true);
         }
     }
 
@@ -728,351 +822,301 @@ function getKhwayWithPairs3D(str) {
     chars.forEach(c => results.push(c + c + c));
     return results;
 }
-    async function processInput() {
-    const activeU = [...customers, { name: TOTAL_CUSTOMER_NAME }][activeCustomerIndex];
-    if (activeU.name === TOTAL_CUSTOMER_NAME) return alert("Total View တွင် စာရိုက်၍မရပါ။");
-
-    const input = document.getElementById('mainInput');
-    let val = input.value.trim();
-    if (!val) return;
-    
-    input.value = '';
-
-    const customerName = activeU.name;
-    if (!allLedgerData[customerName]) allLedgerData[customerName] = {};
-    if (!allHistoryBatches[customerName]) allHistoryBatches[customerName] = {};
-
-    // 🛑 ရိုက်ထည့်လိုက်သော စာသားအမိန့် (Input Text) တစ်ခုလုံး ယခင်က ထည့်သွင်းထားပြီးသား ဟုတ်မဟုတ် စစ်ဆေးခြင်း
-    let isDuplicateBatch = false;
-    const existingBatches = allHistoryBatches[customerName] || {};
-    for (const bId in existingBatches) {
-        if (existingBatches[bId].inputText.trim().toLowerCase() === val.toLowerCase()) {
-            isDuplicateBatch = true;
-            break;
-        }
+    function normalize3DText(raw) {
+        const myMap = { '၀':'0','၁':'1','၂':'2','၃':'3','၄':'4','၅':'5','၆':'6','၇':'7','၈':'8','၉':'9' };
+        let s = String(raw || '').replace(/[၀-၉]/g, ch => myMap[ch] || ch);
+        // Auto-clean common separators between entries: .., --, __, //, =, ၊, ။, zero-width chars
+        s = s.replace(/[\u200B-\u200D\uFEFF]/g, '');
+        s = s.replace(/\/\/+/g, ',');
+        s = s.replace(/[၊။]+/g, ',');
+        s = s.replace(/[.\-—–_~=+:/\\|]+/g, ' ');
+        s = s.replace(/\s+/g, ' ').trim();
+        return s;
     }
 
-    if (isDuplicateBatch) {
-        let userAccepted = await showCustomConfirm("စာရင်းထပ်နေပါသည်", `ဤစာရင်းအမိန့် (${val}) ကို ယခင်က ထည့်သွင်းပြီးသား ဖြစ်ပါသည်။ ထပ်မံထည့်သွင်းမည်မှာ သေချာပါသလား?`);
-        if (!userAccepted) return; // Cancel နှိပ်လျှင် မထည့်တော့ပါ
-    }
-
-    let processedVal = shortcuts[val.toLowerCase()] || val;
-    const currentBatch = { id: Date.now(), inputText: val, items: [] };
-
-    const addD = (n, a) => {
-        let strN = String(n);
-        if (strN.length < 3 && !strN.includes('*') && !strN.includes('_')) {
-            strN = strN.padStart(3, '0');
-        }
-
-        if (!allLedgerData[customerName][strN]) allLedgerData[customerName][strN] = 0;
-        allLedgerData[customerName][strN] += a;
-        currentBatch.items.push({ num: strN, amt: a });
-    };
-
-    const myanmarToEnglishNumbers = (text) => {
-        const myanmarNumbers = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-        const englishNumbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-        let result = text;
-        for (let i = 0; i < myanmarNumbers.length; i++) {
-            let regex = new RegExp(myanmarNumbers[i], 'g');
-            result = result.replace(regex, englishNumbers[i]);
-        }
-        return result;
-    };
-
-    for (let rawLine of processedVal.split(/\n+/)) {
-        let engLine = myanmarToEnglishNumbers(rawLine);
-        let cl = cleanInput(engLine).replace(/,/g, '').trim();
-        if (!cl || cl.includes('---') || cl.toLowerCase().includes('total') || cl.includes('ဒိုင်ချုပ်')) continue;
-
-        for (let seg of cl.replace(/\/\//g, ',').split(',')) {
-            let s = seg.trim();
-            if (!s) continue;
-            
-            let exactMultiRMatch = s.match(/^((?:\d{3}[\s,]*)+)\s*(?:r|အာ|@|©|®)\s*(\d+)$/i);
-            if (exactMultiRMatch) {
-                let numStringPart = exactMultiRMatch[1];
-                let rAmt = parseInt(exactMultiRMatch[2], 10);
-                let allNums = numStringPart.match(/\d{3}/g);
-                if (allNums && rAmt > 0) {
-                    allNums.forEach(m => {
-                        addD(m, rAmt);
-                        let perms = getPermutations(m);
-                        perms.forEach(p => { if (p !== m) addD(p, rAmt); });
-                    });
-                    continue;
-                }
-            }
-
-            let symbolJoinedDualMatch = s.match(/^([\d\.\-\/\,\s]+?)\s+(\d+)\s*(?:r|အာ|@|©|®)\s*(\d+)$/i);
-            if (symbolJoinedDualMatch) {
-                let numStringPart = symbolJoinedDualMatch[1];
-                let daAmt = parseInt(symbolJoinedDualMatch[2], 10);
-                let rAmt = parseInt(symbolJoinedDualMatch[3], 10);
-                let allNums = numStringPart.match(/\b\d{3}\b/g);
-                if (allNums) {
-                    allNums.forEach(m => {
-                        if (daAmt > 0) addD(m, daAmt);
-                        if (rAmt > 0) {
-                            let perms = getPermutations(m);
-                            perms.forEach(p => { if (p !== m) addD(p, rAmt); });
-                        }
-                    });
-                    continue;
-                }
-            }
-
-            let dualSpacedMatch = s.match(/^([\d\s]+?)\s+(\d+)\s*(?:r|အာ|@|©|®)\s*(\d+)$/i);
-            if (dualSpacedMatch) {
-                let prePart = dualSpacedMatch[1].replace(/\s+/g, '');
-                let daAmt = parseInt(dualSpacedMatch[2], 10);
-                let rAmt = parseInt(dualSpacedMatch[3], 10);
-                let nms = prePart.match(/\d{3}/g);
-                if (nms) {
-                    nms.forEach(m => {
-                        if (daAmt > 0) addD(m, daAmt);
-                        if (rAmt > 0) {
-                            let perms = getPermutations(m);
-                            perms.forEach(p => { if (p !== m) addD(p, rAmt); });
-                        }
-                    });
-                    continue;
-                }
-            }
-
-            let symbolDualRMatch = s.match(/^([\d\.\-\/\,\s]+?)\s*(?:r|အာ|@|©|®)\s*(\d+)\s+(\d+)$/i);
-            if (symbolDualRMatch) {
-                let numStringPart = symbolDualRMatch[1];
-                let daAmt = parseInt(symbolDualRMatch[2], 10);
-                let rAmt = parseInt(symbolDualRMatch[3], 10);
-                let allNums = numStringPart.match(/\d{3}/g);
-                if (allNums) {
-                    allNums.forEach(m => {
-                        if (daAmt > 0) addD(m, daAmt);
-                        if (rAmt > 0) {
-                            let perms = getPermutations(m);
-                            perms.forEach(p => { if (p !== m) addD(p, rAmt); });
-                        }
-                    });
-                    continue;
-                }
-            }
-
-            let symbolSingleRMatch = s.match(/^([\d\.\-\/\,\s]+?)\s*(?:r|အာ|@|©|®)\s*(\d+)$/i);
-            if (symbolSingleRMatch) {
-                let numStringPart = symbolSingleRMatch[1];
-                let rAmt = parseInt(symbolSingleRMatch[2], 10);
-                let allNums = numStringPart.match(/\d{3}/g);
-                if (allNums && rAmt > 0) {
-                    allNums.forEach(m => {
-                        addD(m, rAmt);
-                        let perms = getPermutations(m);
-                        perms.forEach(p => { if (p !== m) addD(p, rAmt); });
-                    });
-                    continue;
-                }
-            }
-
-            let customSpacedMatch = s.match(/^([\d\s]+?)\s*(kpt|kp|k|ခွေ|အာ|r)\s*(\d+)$/i);
-            if (customSpacedMatch) {
-                let prePart = customSpacedMatch[1].replace(/\s+/g, '');
-                let cmdType = customSpacedMatch[2].toLowerCase();
-                let amtVal = parseInt(customSpacedMatch[3], 10);
-                if (amtVal > 0) {
-                    if (cmdType === 'kpt') {
-                        if (prePart.length >= 3) {
-                            let combinations = [...new Set([...getKhway3D(prePart), ...getKhwayWithPairs3D(prePart), ...getTriples3D(prePart)])];
-                            combinations.forEach(n => addD(n, amtVal));
-                        }
-                    } else if (cmdType === 'kp') {
-                        if (prePart.length >= 3) {
-                            let combinations = [...new Set([...getKhway3D(prePart), ...getKhwayWithPairs3D(prePart)])];
-                            combinations.forEach(n => addD(n, amtVal));
-                        }
-                    } else if (cmdType === 'k' || cmdType === 'ခွေ') {
-                        if (prePart.length >= 3) {
-                            let combinations = getKhway3D(prePart);
-                            combinations.forEach(n => addD(n, amtVal));
-                        }
-                    } else {
-                        let nms = prePart.match(/\d{3}/g);
-                        if (nms) {
-                            nms.forEach(m => {
-                                addD(m, amtVal);
-                                let perms = getPermutations(m);
-                                perms.forEach(p => { if (p !== m) addD(p, amtVal); });
-                            });
-                        }
-                    }
-                    continue;
-                }
-            }
-
-            let dotGroupMatch = s.match(/^(.*?)[\s=]+(\d+)$/);
-            if (dotGroupMatch) {
-                let prefPart = dotGroupMatch[1];
-                let amtVal = parseInt(dotGroupMatch[2], 10);
-                let nmsPart = prefPart.match(/\d{3}/g);
-                if (nmsPart && amtVal > 0) {
-                    nmsPart.forEach(n => addD(n, amtVal));
-                    continue;
-                }
-            }
-
-            let kpt_m = s.match(/^(\d{4,})\s*(kpt)\b\s*(\d+)$/i);
-            let kp_m = s.match(/^(\d{4,})\s*(kp)\b\s*(\d+)$/i);
-            let km = s.match(/^(\d{4,})\s*(k|ခွေ)\s*(\d+)$/i);
-            let tm_dynamic = s.match(/^(\d{2,})\s*(try|tr|t|ထွိုင်|ထိုင်)\s*(\d+)$/i);
-            let tm_standalone = s.match(/^(try|ထွိုင်|ထိုင်)\s*(\d+)$/i);
-            let pos_m = s.match(/^(\d)\s*(နေရာ|ထိုင်|pos|position)[_\s]*(ထိပ်|ထ|h|ht|အလယ်|လ|m|l|နောက်|န|n)\s*(\d+)/i);
-            let sm = s.match(/^(\d)\s*(ထိပ်|ထ|h|ht|အလယ်|လ|m|l|နောက်|န|n|အပါ|ပါ|p)\s*(\d+)/i);
-            let wm = s.match(/^(\d{2})\s*(w|တွဲ)\s*(\d+)$/i);
-            let bm = s.match(/^(\d{1,2})\s*(break|b|ဘရိတ်|ဘရ)\s*(\d+)$/i);
-
-            if (km || kp_m || kpt_m || tm_dynamic || tm_standalone || pos_m || sm || wm || bm) {
-                let amt = 0;
-                let amtMatch = s.match(/(\d+)$/);
-                if (amtMatch) amt = parseInt(amtMatch[1], 10);
-                
-                if (amt > 0) {
-                    if (kpt_m) {
-                        let baseStr = kpt_m[1];
-                        let combinations = [...new Set([...getKhway3D(baseStr), ...getKhwayWithPairs3D(baseStr), ...getTriples3D(baseStr)])];
-                        combinations.forEach(n => addD(n, amt));
-                    } else if (kp_m) {
-                        let baseStr = kp_m[1];
-                        let combinations = [...new Set([...getKhway3D(baseStr), ...getKhwayWithPairs3D(baseStr)])];
-                        combinations.forEach(n => addD(n, amt));
-                    } else if (km) {
-                        let combinations = getKhway3D(km[1]); 
-                        combinations.forEach(n => addD(n, amt));
-                    } else if (tm_dynamic) {
-                        let chars = tm_dynamic[1].split(''); 
-                        chars.forEach(numChar => { addD(numChar + numChar + numChar, amt); });
-                    } else if (tm_standalone) {
-                        TRIPLE_NUMBERS.forEach(n => addD(n, amt));
-                    } else if (wm) {
-                        let pairNum = wm[1];
-                        addD(pairNum + "_W", amt); 
-                    } else if (pos_m) {
-                        let d = pos_m[1];
-                        let a = pos_m[3].toLowerCase();
-                        let positionTag = '';
-                        if (['ထိပ်', 'ထ', 'h' ,'ht'].includes(a)) positionTag = '_H';
-                        else if (['အလယ်', 'လ', 'L','m'].includes(a)) positionTag = '_M';
-                        else if (['နောက်', 'န', 'n'].includes(a)) positionTag = '_T';
-                        if(positionTag) addD(d + positionTag, amt);
-                    } else if (sm) {
-                        let d = sm[1];
-                        let a = sm[2].toLowerCase();
-                        let c = '';
-                        if (['ထိပ်', 'ထ', 'h' ,'ht'].includes(a)) c = 'f';
-                        else if (['အလယ်', 'လ', 'L','m'].includes(a)) c = 'm';
-                        else if (['နောက်', 'န', 'n'].includes(a)) c = 'b';
-                        else if (['အပါ', 'ပါ', 'p'].includes(a)) c = 'i';
-                        
-                        if (c === 'f') for (let i = 0; i < 100; i++) addD(d + i.toString().padStart(2, '0'), amt);
-                        else if (c === 'm') for (let x = 0; x < 10; x++) for (let y = 0; y < 10; y++) addD(`${x}${d}${y}`, amt);
-                        else if (c === 'b') for (let i = 0; i < 100; i++) addD(i.toString().padStart(2, '0') + d, amt);
-                        else if (c === 'i') for (let i = 0; i < 1000; i++) { let n = i.toString().padStart(3, '0'); if (n.includes(d)) addD(n, amt); }
-                    } else if (bm) {
-                        let bv = parseInt(bm[1], 10);
-                        for (let i = 0; i < 1000; i++) {
-                            let n = i.toString().padStart(3, '0');
-                            if (n.split('').reduce((a, b) => a + parseInt(b, 10), 0) === bv) addD(n, amt);
-                        }
-                    }
-                }
-                continue;
-            }
-
-            let dA = 0, rA = 0, pref = "";
-            const reverseSymbols = '(?:r|အာ|@|©|®)';
-            
-            const m_r_only_spaced = s.match(new RegExp(`^([\\d,\\s]+?)\\s*${reverseSymbols}\\s*(\\d+)$`, 'i'));
-            const m_da_ra_combined = s.match(new RegExp(`^(.*?)\\s+(\\d+)\\s*${reverseSymbols}\\s*(\\d+)$`, 'i'));
-            
-            let isActuallyDual = false;
-            if (m_da_ra_combined) {
-                let potentialDa = m_da_ra_combined[2];
-                if (/^\d{3}$/.test(potentialDa)) isActuallyDual = true;
-            }
-            
-            const m_r_da_ra = s.match(new RegExp(`^(.*?)\\s+(?:${reverseSymbols}\\s+(\\d+)\\s+(\\d+)|(\\d+)\\s*${reverseSymbols}\\s+(\\d+))$`, 'i'));
-            const m_ra_only = s.match(new RegExp(`^(.*?)\\s+(\\d+)\\s*${reverseSymbols}\\s*$`, 'i'));
-            const multiRMatch = s.match(new RegExp(`^(.*?)\\s*${reverseSymbols}\\s*(\\d+)$`, 'i'));
-            
-            if (m_r_only_spaced && !/\d{3}\s+\d{3}/.test(m_r_only_spaced[1])) {
-                pref = m_r_only_spaced[1];
-                rA = parseInt(m_r_only_spaced[2], 10);
-            } else if (m_da_ra_combined && !isActuallyDual) {
-                pref = m_da_ra_combined[1];
-                dA = parseInt(m_da_ra_combined[2], 10);
-                rA = parseInt(m_da_ra_combined[3], 10);
-            } else if (m_r_da_ra) {
-                pref = m_r_da_ra[1];
-                dA = parseInt(m_r_da_ra[2] || m_r_da_ra[4], 10);
-                rA = parseInt(m_r_da_ra[3] || m_r_da_ra[5], 10);
-            } else if (m_ra_only) {
-                pref = m_ra_only[1];
-                rA = parseInt(m_ra_only[2], 10);
-            } else if (multiRMatch) {
-                pref = multiRMatch[1];
-                rA = parseInt(multiRMatch[2], 10);
-            } else if (isActuallyDuplicateInput = isActuallyDual) {
-                pref = m_da_ra_combined[1] + " " + m_da_ra_combined[2];
-                rA = parseInt(m_da_ra_combined[3], 10);
+    function expand3DTokens(tokens) {
+        const out = [];
+        for (const t of tokens) {
+            if (/^\d{3}$/.test(t) || /^(?:\d{2}\*|\d\*\d|\*\d{2})$/.test(t)) {
+                out.push(t);
+            } else if (/^\d{6,}$/.test(t) && t.length % 3 === 0) {
+                const chunks = t.match(/\d{3}/g);
+                if (chunks) out.push(...chunks);
             } else {
-                const m_dae_r = s.match(new RegExp(`^(.*?)\\s*ဒဲ့\\s*(\\d+)\\s*[\\/\\-]?\\s*${reverseSymbols}\\s*(\\d+)\\s*$`, 'i'));
-                const m1 = s.match(new RegExp(`^(.*?)\\s+(\\d+)\\s*${reverseSymbols}\\s*(\\d+)$`, 'i'));
-                const m2 = s.match(new RegExp(`^(.*?)\\s*${reverseSymbols}\\s*(\\d+)\\s+(\\d+)$`, 'i'));
-                const m3 = s.match(new RegExp(`^(.*?)\\s*${reverseSymbols}\\s*(\\d+)\\s*$`, 'i'));
-                
-                const m5_spaced = s.match(/^((?:\d{3}|\d{2}\*|\d\*\d|\*\d{2}|[\s\-\/]+)+)\s+(?:ဒဲ့|-|=)?\s*(\d+)$/i);
-                const m5_dae = s.match(/^(.*?)\s*ဒဲ့\s*(\d+)$/i);
-
-                if (m_dae_r) { pref = m_dae_r[1]; dA = parseInt(m_dae_r[2], 10); rA = parseInt(m_dae_r[3], 10); }
-                else if (m1) { pref = m1[1]; dA = parseInt(m1[2], 10); rA = parseInt(m1[3], 10); }
-                else if (m2) { pref = m2[1]; dA = parseInt(m2[2], 10); rA = parseInt(m2[3], 10); }
-                else if (m3) { pref = m3[1]; rA = parseInt(m3[2], 10); }
-                else if (m5_spaced) { pref = m5_spaced[1]; dA = parseInt(m5_spaced[2], 10); }
-                else if (m5_dae) { pref = m5_dae[1]; dA = parseInt(m5_dae[2], 10); }
-                else { pref = s; }
-            }
-            const finalAmount = dA || rA;
-            let cp = pref.replace(/[.\-,\s/huri]+/g, ' ').trim();
-            let nms = cp.match(/\d{3}|\d{2}\*|\d\*\d|\*\d{2}/g);
-
-            if (nms) {
-                nms.forEach(m => {
-                    if (m.includes('*')) {
-                        for (let i = 0; i < 10; i++) addD(m.replace('*', i.toString()), finalAmount);
-                    } else if (/^\d{3}$/.test(m)) {
-                        if (dA > 0) addD(m, dA);
-                        else if (rA > 0) addD(m, rA);
-
-                        if (rA > 0) {
-                            let perms = getPermutations(m);
-                            perms.forEach(p => { if (p !== m) addD(p, rA); });
-                        }
-                    }
-                });
+                return null; // Invalid token (e.g. 1234, 12, abc)
             }
         }
+        return out.length ? out : null;
     }
 
-    if (currentBatch.items.length > 0) {
-        allHistoryBatches[customerName][currentBatch.id] = currentBatch;
-        renderHistoryLog();
-        loadGrid(currentStartDigit);
-        saveData();
+    async function preview3D() {
+        window._preview3D = true;
+        try { await processInput(); } finally { window._preview3D = false; }
     }
-}
+
+    async function processInput() {
+        const activeU = [...customers, { name: TOTAL_CUSTOMER_NAME }][activeCustomerIndex];
+        if (activeU.name === TOTAL_CUSTOMER_NAME) {
+            await showCustomAlert("သတိပေးချက်", "Total View တွင် စာရိုက်၍မရပါ။");
+            return;
+        }
+
+        const input = document.getElementById('mainInput');
+        const val = input.value.trim();
+        if (!val) return;
+
+        const customerName = activeU.name;
+        if (!allLedgerData[customerName]) allLedgerData[customerName] = {};
+        if (!allHistoryBatches[customerName]) allHistoryBatches[customerName] = {};
+
+        // Check duplicate batch
+        const existingBatches = allHistoryBatches[customerName] || {};
+        const isDuplicateBatch = Object.values(existingBatches).some(
+            b => b && b.inputText && b.inputText.trim().toLowerCase() === val.toLowerCase()
+        );
+        if (isDuplicateBatch && !window._preview3D) {
+            const userAccepted = await showCustomConfirm(
+                "စာရင်းထပ်နေပါသည်",
+                `ဤစာရင်းအမိန့် (${val}) ကို ယခင်က ထည့်သွင်းပြီးသား ဖြစ်ပါသည်။ ထပ်မံထည့်သွင်းမည်မှာ သေချာပါသလား?`
+            );
+            if (!userAccepted) return;
+        }
+
+        const processedVal = shortcuts[val.toLowerCase()] || val;
+        const currentBatch = { id: Date.now(), inputText: val, items: [] };
+
+        const addD = (n, a) => {
+            if (!a || a <= 0) return;
+            let strN = String(n);
+            if (strN.length < 3 && !strN.includes('*') && !strN.includes('_')) {
+                strN = strN.padStart(3, '0');
+            }
+            // ledger ထဲကို ချက်ချင်းမထည့်ဘဲ အရင်စုထားမယ် (Preview / ပမာဏကြီးသတိပေးချက်အတွက်)
+            currentBatch.items.push({ num: strN, amt: a });
+        };
+
+        const addSingleWithR = (nums, dAmt, rAmt) => {
+            nums.forEach(m => {
+                if (m.includes('*')) {
+                    const amt = dAmt || rAmt;
+                    for (let i = 0; i < 10; i++) addD(m.replace('*', String(i)), amt);
+                } else {
+                    if (dAmt > 0) addD(m, dAmt);
+                    else if (rAmt > 0) addD(m, rAmt);
+                    if (rAmt > 0) {
+                        getPermutations(m).forEach(p => { if (p !== m) addD(p, rAmt); });
+                    }
+                }
+            });
+        };
+
+        const parseSegment = (rawSeg) => {
+            // Normalize segment: auto-clean .., --, /, -, etc.
+            let s = normalize3DText(rawSeg);
+            if (!s) return true; // empty separator segment
+
+            // Replace reverse symbols with ' r ' and 'ဒဲ့' with ' d '
+            s = s.replace(/(?:အာ|@|©|®)/g, ' r ');
+            s = s.replace(/ဒဲ့/g, ' d ');
+            // Separate attached letters/numbers cleanly (except *)
+            s = s.replace(/(\d)(kpt|kp|k|ခွေ|r|d)/gi, '$1 $2');
+            s = s.replace(/(kpt|kp|k|ခွေ|r|d)(\d)/gi, '$1 $2');
+            s = s.replace(/\s+/g, ' ').trim();
+
+            // 1. Special commands: kpt, kp, k/ခွေ, try/ထွိုင်, pos, h/m/n/p, w/တွဲ, b/ဘရိတ်
+            let m;
+            if ((m = s.match(/^(\d{3,})\s*(kpt|kp|k|ခွေ)\s*(\d+)$/i))) {
+                const base = m[1], cmd = m[2].toLowerCase(), amt = parseInt(m[3], 10);
+                if (amt <= 0) return false;
+                let combos = [];
+                if (cmd === 'kpt') combos = [...new Set([...getKhway3D(base), ...getKhwayWithPairs3D(base), ...getTriples3D(base)])];
+                else if (cmd === 'kp') combos = [...new Set([...getKhway3D(base), ...getKhwayWithPairs3D(base)])];
+                else combos = getKhway3D(base);
+                combos.forEach(n => addD(n, amt));
+                return combos.length > 0;
+            }
+            if ((m = s.match(/^(\d{2,})\s*(?:try|tr|t|ထွိုင်|ထိုင်)\s*(\d+)$/i))) {
+                const amt = parseInt(m[2], 10);
+                if (amt <= 0) return false;
+                m[1].split('').forEach(c => addD(c + c + c, amt));
+                return true;
+            }
+            if ((m = s.match(/^(?:try|ထွိုင်|ထိုင်)\s*(\d+)$/i))) {
+                const amt = parseInt(m[1], 10);
+                if (amt <= 0) return false;
+                TRIPLE_NUMBERS.forEach(n => addD(n, amt));
+                return true;
+            }
+            if ((m = s.match(/^(\d)\s*(?:နေရာ|ထိုင်|pos|position)[_\s]*(ထိပ်|ထ|h|ht|အလယ်|လ|m|l|နောက်|န|n)\s*(\d+)$/i))) {
+                const d = m[1], a = m[2].toLowerCase(), amt = parseInt(m[3], 10);
+                if (amt <= 0) return false;
+                let tag = '';
+                if (['ထိပ်','ထ','h','ht'].includes(a)) tag = '_H';
+                else if (['အလယ်','လ','l','m'].includes(a)) tag = '_M';
+                else if (['နောက်','န','n'].includes(a)) tag = '_T';
+                if (!tag) return false;
+                addD(d + tag, amt);
+                return true;
+            }
+            if ((m = s.match(/^(\d)\s*(ထိပ်|ထ|h|ht|အလယ်|လ|m|l|နောက်|န|n|အပါ|ပါ|p)\s*(\d+)$/i))) {
+                const d = m[1], a = m[2].toLowerCase(), amt = parseInt(m[3], 10);
+                if (amt <= 0) return false;
+                if (['ထိပ်','ထ','h','ht'].includes(a)) {
+                    for (let i = 0; i < 100; i++) addD(d + String(i).padStart(2, '0'), amt);
+                } else if (['အလယ်','လ','l','m'].includes(a)) {
+                    for (let x = 0; x < 10; x++) for (let y = 0; y < 10; y++) addD(`${x}${d}${y}`, amt);
+                } else if (['နောက်','န','n'].includes(a)) {
+                    for (let i = 0; i < 100; i++) addD(String(i).padStart(2, '0') + d, amt);
+                } else {
+                    for (let i = 0; i < 1000; i++) {
+                        const n = String(i).padStart(3, '0');
+                        if (n.includes(d)) addD(n, amt);
+                    }
+                }
+                return true;
+            }
+            if ((m = s.match(/^(\d{2})\s*(?:w|တွဲ)\s*(\d+)$/i))) {
+                const amt = parseInt(m[2], 10);
+                if (amt <= 0) return false;
+                addD(m[1] + '_W', amt);
+                return true;
+            }
+            if ((m = s.match(/^(\d{1,2})\s*(?:break|b|ဘရိတ်|ဘရ)\s*(\d+)$/i))) {
+                const bv = parseInt(m[1], 10), amt = parseInt(m[2], 10);
+                if (amt <= 0) return false;
+                for (let i = 0; i < 1000; i++) {
+                    const n = String(i).padStart(3, '0');
+                    if (n.split('').reduce((a, b) => a + parseInt(b, 10), 0) === bv) addD(n, amt);
+                }
+                return true;
+            }
+
+            // 2. Dual with explicit 'd': "<nums> d <daAmt> r <rAmt>"
+            if ((m = s.match(/^(.+?)\s+d\s+(\d+)\s+r\s+(\d+)$/i))) {
+                const nums = expand3DTokens(m[1].trim().split(/\s+/));
+                const dAmt = parseInt(m[2], 10), rAmt = parseInt(m[3], 10);
+                if (nums && (dAmt > 0 || rAmt > 0)) {
+                    addSingleWithR(nums, dAmt, rAmt);
+                    return true;
+                }
+            }
+            // 2b. Dual without 'd': "<nums> <daAmt> r <rAmt>" (only if daAmt is a round amount like 100/200/500/1000/50, not a 3D number like 456)
+            if ((m = s.match(/^(.+?)\s+(\d+)\s+r\s+(\d+)$/i))) {
+                const daStr = m[2];
+                const isLikelyAmt = (daStr.length !== 3) || /(?:00|50)$/.test(daStr);
+                if (isLikelyAmt) {
+                    const nums = expand3DTokens(m[1].trim().split(/\s+/));
+                    const dAmt = parseInt(daStr, 10), rAmt = parseInt(m[3], 10);
+                    if (nums && (dAmt > 0 || rAmt > 0)) {
+                        addSingleWithR(nums, dAmt, rAmt);
+                        return true;
+                    }
+                }
+            }
+            // 3. Dual reversed order: "<nums> r <daAmt> <rAmt>"
+            if ((m = s.match(/^(.+?)\s+r\s+(\d+)\s+(\d+)$/i))) {
+                const nums = expand3DTokens(m[1].trim().split(/\s+/));
+                const dAmt = parseInt(m[2], 10), rAmt = parseInt(m[3], 10);
+                if (nums && (dAmt > 0 || rAmt > 0)) {
+                    addSingleWithR(nums, dAmt, rAmt);
+                    return true;
+                }
+            }
+            // 4. Reverse only: "<nums> r <rAmt>" or "<nums> <rAmt> r"
+            if ((m = s.match(/^(.+?)\s+r\s+(\d+)$/i)) || (m = s.match(/^(.+?)\s+(\d+)\s+r$/i))) {
+                const nums = expand3DTokens(m[1].trim().split(/\s+/));
+                const rAmt = parseInt(m[2], 10);
+                if (nums && rAmt > 0) {
+                    addSingleWithR(nums, 0, rAmt);
+                    return true;
+                }
+            }
+            // 5. Straight / ဒဲ့: "<nums> d <amt>" or "<nums> <amt> d" or "<nums> <amt>"
+            if ((m = s.match(/^(.+?)\s+d\s+(\d+)$/i)) || (m = s.match(/^(.+?)\s+(\d+)\s+d$/i)) || (m = s.match(/^(.+?)\s+(\d+)$/))) {
+                const nums = expand3DTokens(m[1].trim().split(/\s+/));
+                const amt = parseInt(m[2], 10);
+                if (nums && amt > 0) {
+                    addSingleWithR(nums, amt, 0);
+                    return true;
+                }
+            }
+
+            return false;
+        };
+
+        const failedLines = [];
+        const invalidReasons = [];
+
+        for (const rawLine of processedVal.split(/\r?\n+/)) {
+            if (!rawLine.trim()) continue;
+            const normLine = normalize3DText(rawLine);
+            if (!normLine || normLine.toLowerCase().includes('total') || normLine.includes('ဒိုင်ချုပ်')) continue;
+
+            const segs = normLine.split(',').map(x => x.trim()).filter(Boolean);
+            const badSegs = [];
+            for (const seg of segs) {
+                if (!parseSegment(seg)) {
+                    badSegs.push(seg);
+                }
+            }
+            if (badSegs.length > 0) {
+                failedLines.push(badSegs.join(', '));
+                for (const bs of badSegs) {
+                    const reason = !/\d/.test(bs)
+                        ? 'ဂဏန်းနှင့် ငွေပမာဏ မပါဝင်ပါ'
+                        : '3D ဂဏန်း (၃ လုံး) သို့မဟုတ် ငွေပမာဏ ပုံစံမမှန်ပါ';
+                    invalidReasons.push(`"${bs}" (${reason})`);
+                }
+            }
+        }
+
+        // 👁️ Preview: ဘာမှမသိမ်းဘဲ ရလဒ်ကိုပဲ ပြမယ်
+        if (window._preview3D) {
+            const its = currentBatch.items;
+            const tot = its.reduce((a, b) => a + b.amt, 0);
+            let pm = its.length
+                ? `ထည့်မယ့်ကွက် ${its.length.toLocaleString()} ကွက် | စုစုပေါင်း ${tot.toLocaleString()}\n\n` +
+                  its.slice(0, 20).map(x => `${x.num} = ${x.amt.toLocaleString()}`).join('\n') +
+                  (its.length > 20 ? `\n... နောက်ထပ် ${its.length - 20} ကွက်` : '')
+                : 'ထည့်မယ့်စာရင်း မရှိပါ';
+            if (invalidReasons.length) pm += `\n\n⚠️ မှားနေသောစာရင်း:\n` + invalidReasons.map(r => `• ${r}`).join('\n');
+            await showCustomAlert('👁️ Preview (မသိမ်းရသေးပါ)', pm);
+            return;
+        }
+
+        if (currentBatch.items.length > 0) {
+            // ပမာဏကြီးနေရင် သတိပေးမယ်
+            const bigItem = currentBatch.items.find(x => x.amt >= BIG_AMOUNT_WARN_3D);
+            if (bigItem) {
+                const okBig = await showCustomConfirm('⚠️ သတိပေးချက်',
+                    `သွင်းငွေပမာဏ (${bigItem.amt.toLocaleString()}) သည် သတ်မှတ်ချက် (${BIG_AMOUNT_WARN_3D.toLocaleString()}) ထက် များနေပါသည်။\n\nဆက်သွင်းမှာ သေချာပါသလား?`);
+                if (!okBig) return; // input ကို မဖျက်ဘဲ ချန်ထားမယ်
+            }
+            currentBatch.items.forEach(it => {
+                if (!allLedgerData[customerName][it.num]) allLedgerData[customerName][it.num] = 0;
+                allLedgerData[customerName][it.num] += it.amt;
+            });
+            allHistoryBatches[customerName][currentBatch.id] = currentBatch;
+            renderHistoryLog();
+            loadGrid(currentStartDigit);
+            saveData();
+        }
+
+        if (failedLines.length > 0) {
+            input.value = failedLines.join('\n');
+            const warnMsg =
+                `⚠️ မှားယွင်းနေသော စာရင်း (${invalidReasons.length}) ကြောင်း တွေ့ရှိပါသည်:\n\n` +
+                invalidReasons.map(r => `• ${r}`).join('\n') +
+                `\n\nမှားယွင်းသော စာရင်းကို မဖယ်ထုတ်ဘဲ ချန်ထားပေးပါသည်။ ပြင်ဆင်ပြီး ပြန်ထည့်ပါ။`;
+            showAiStatus3D(warnMsg, true);
+            await showCustomAlert("⚠️ မှားယွင်းနေသော စာရင်း", warnMsg);
+        } else {
+            input.value = '';
+        }
+    }
 
     function cleanInput(str){ const m = {'၀':'0','၁':'1','၂':'2','၃':'3','၄':'4','၅':'5','၆':'6','၇':'7','၈':'8','၉':'9'}; return str.replace(/[၀-၉]/g, c => m[c]||c); }
-    function checkWin(){ if(document.getElementById('winInput').value.trim().length%3===0) loadGrid(currentStartDigit); }
+    function checkWin(){ if(document.getElementById('winInput').value.trim().length%3===0) { loadGrid(currentStartDigit); renderHistoryLog(); } }
     function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('sidebar-active'); document.getElementById('overlay').style.display = document.getElementById('sidebar').classList.contains('sidebar-active') ? 'block' : 'none'; }
     function toggleRatio(){ const c = document.getElementById('globalRatioCheck'); c.checked = !c.checked; refreshCalculations(); }
     
@@ -1287,9 +1331,9 @@ function getKhwayWithPairs3D(str) {
         }
     }
 
-    function removeCustomer(i) { 
+    async function removeCustomer(i) { 
         if(customers.length <= 1) return; 
-        if(confirm("Customer ကို ဖျက်မှာ သေချာပါသလား?")){ 
+        if(await showCustomConfirm("Customer ဖျက်ရန်", "Customer ကို ဖျက်မှာ သေချာပါသလား?")){ 
             const n = customers[i].name; 
             customers.splice(i, 1); 
             delete allLedgerData[n]; 
@@ -1524,6 +1568,31 @@ function getKhwayWithPairs3D(str) {
         });
     }
 
+    // 🌙 Win ဂဏန်းနဲ့ ကိုက်တဲ့ batch ကို label ပြန်ပေးမယ် (ဒဲ့ / တွဒ် / တွဲ / နေရာ)
+    function winLabel3D(batch) {
+        const w = (document.getElementById('winInput') || {}).value;
+        const win = String(w || '').trim();
+        if (win.length !== 3 || !batch || !batch.items) return '';
+        const h = win[0], m = win[1], t = win[2];
+        const wi = parseInt(win, 10);
+        const twats = new Set([((wi - 1 + 1000) % 1000).toString().padStart(3, '0'), ((wi + 1) % 1000).toString().padStart(3, '0'), ...getPermutations(win).filter(p => p !== win)]);
+        const pairs = new Set([`${h}${m}_W`, `${h}${t}_W`, `${m}${t}_W`, `${m}${h}_W`, `${t}${h}_W`, `${t}${m}_W`]);
+        const posKeys = new Set([`${h}_H`, `${m}_M`, `${t}_T`]);
+        let d = 0, tw = 0, pr = 0, ps = 0;
+        batch.items.forEach(it => {
+            if (it.num === win) d += it.amt;
+            else if (twats.has(it.num)) tw += it.amt;
+            else if (pairs.has(it.num)) pr += it.amt;
+            else if (posKeys.has(it.num)) ps += it.amt;
+        });
+        const parts = [];
+        if (d) parts.push(`ဒဲ့ ${d.toLocaleString()}`);
+        if (tw) parts.push(`တွဒ် ${tw.toLocaleString()}`);
+        if (pr) parts.push(`တွဲ ${pr.toLocaleString()}`);
+        if (ps) parts.push(`နေရာ ${ps.toLocaleString()}`);
+        return parts.length ? `🎯 ${win} · ` + parts.join(' | ') : '';
+    }
+
     function renderHistoryLog() {
         const searchInput = document.getElementById('historySearch');
         const searchVal = searchInput ? searchInput.value.toLowerCase().trim() : ''; 
@@ -1547,6 +1616,8 @@ function getKhwayWithPairs3D(str) {
                 e.className = 'history-item'; 
                 e.textContent = inputText;    
                 e.setAttribute('data-batch-id', id); 
+                const _wl = winLabel3D(batch);
+                if (_wl) { e.classList.add('hist-win'); e.setAttribute('data-win', _wl); }
                 e.onclick = function() { this.classList.toggle('selected'); };
                 logContainer.appendChild(e);
             }
@@ -1613,7 +1684,7 @@ function getKhwayWithPairs3D(str) {
             closeShortcutModal(); 
         } 
     }
-    function deleteShortcut(k){ if(confirm("Delete shortcut?")){ delete shortcuts[k]; renderShortcutsUI(); saveData(); } }
+    async function deleteShortcut(k){ if(await showCustomConfirm("Shortcut ဖျက်ရန်", "Shortcut ကို ဖျက်မှာ သေချာပါသလား?")){ delete shortcuts[k]; renderShortcutsUI(); saveData(); } }
 
     async function clearAllData() {
         // 👈 မူရင်း confirm အစား Custom Modal ကို သုံးခြင်း
@@ -1740,16 +1811,16 @@ function getKhwayWithPairs3D(str) {
         historyModal.style.display = 'flex';
     }
 
-    function deleteSnapshot(id) {
-        if(!confirm("ဤမှတ်တမ်းကို ဖျက်ပစ်မည်မှာ သေချာပါသလား?")) return;
+    async function deleteSnapshot(id) {
+        if(!(await showCustomConfirm("မှတ်တမ်းဖျက်ရန်", "ဤမှတ်တမ်းကို ဖျက်ပစ်မည်မှာ သေချာပါသလား?"))) return;
         let backups = JSON.parse(localStorage.getItem('3dPro_Backups') || '[]');
         backups = backups.filter(b => b.id !== id);
         localStorage.setItem('3dPro_Backups', JSON.stringify(backups));
         viewHistory();
     }
 
-    function loadSnapshot(id) {
-        if(!confirm("⚠️ ဤမှတ်တမ်းဟောင်းကို ဖွင့်ပါက လက်ရှိ စာရင်းများ ပြောင်းလဲသွားပါမည်။")) return;
+    async function loadSnapshot(id) {
+        if(!(await showCustomConfirm("⚠️ မှတ်တမ်းဟောင်းဖွင့်ရန်", "ဤမှတ်တမ်းဟောင်းကို ဖွင့်ပါက လက်ရှိ စာရင်းများ ပြောင်းလဲသွားပါမည်။"))) return;
         let backups = JSON.parse(localStorage.getItem('3dPro_Backups') || '[]');
         let snapshot = backups.find(b => b.id === id);
         
@@ -1773,6 +1844,432 @@ function getKhwayWithPairs3D(str) {
             alert("✅ စာရင်းဟောင်းကို ပြန်ဖွင့်ပြီးပါပြီ။");
         }
     }
+</script>
+
+<div id="aiWorkerModal3d" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#fff; width:100%; max-width:440px; border-radius:12px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,0.25);">
+    <h3 style="margin:0 0 8px 0; font-size:17px;">🤖 AI Worker URL သတ်မှတ်ရန် (3D)</h3>
+    <p style="margin:0 0 10px 0; font-size:13px; color:#555;">Cloudflare Worker URL ကို ထည့်ပါ (2D နှင့် 3D နှစ်ခုလုံးတွင် တူညီစွာ သုံးနိုင်ပါသည်)။</p>
+    <input id="aiWorkerUrlInput3d" type="text" placeholder="https://super-bar-feb8.sback0065.workers.dev" style="width:100%; box-sizing:border-box; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+    <div id="aiModalTestMsg3d" style="margin-top:8px; font-size:12px; min-height:18px;"></div>
+    <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end;">
+      <button type="button" onclick="testAiWorkerHealth3D()" style="background:#0284c7; color:#fff; border:none; border-radius:8px; padding:8px 12px; cursor:pointer;">စမ်းသပ်မည်</button>
+      <button type="button" onclick="closeAiWorkerModal3D()" style="background:#e2e8f0; color:#334155; border:none; border-radius:8px; padding:8px 12px; cursor:pointer;">ပိတ်မည်</button>
+      <button type="button" onclick="saveAiWorkerUrl3D()" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-weight:bold; cursor:pointer;">သိမ်းမည်</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let ocrWorker3D = null;
+let camStream3D = null;
+
+function getAiWorkerUrl3D() {
+  return (localStorage.getItem('ai_2d_worker_url') || 'https://super-bar-feb8.sback0065.workers.dev').trim().replace(/\/+$/, '');
+}
+
+function showAiStatus3D(msg, isError) {
+  const el = document.getElementById('aiStatusMsg3d');
+  if (!el) return;
+  el.style.display = 'block';
+  el.style.background = isError ? '#fee2e2' : '#e0f2fe';
+  el.style.color = isError ? '#b91c1c' : '#0369a1';
+  el.textContent = msg;
+}
+
+function configureAiWorkerUrl3D() {
+  const modal = document.getElementById('aiWorkerModal3d');
+  const input = document.getElementById('aiWorkerUrlInput3d');
+  const msg = document.getElementById('aiModalTestMsg3d');
+  if (input) input.value = getAiWorkerUrl3D();
+  if (msg) msg.textContent = '';
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeAiWorkerModal3D() {
+  const modal = document.getElementById('aiWorkerModal3d');
+  if (modal) modal.style.display = 'none';
+}
+
+function saveAiWorkerUrl3D() {
+  const input = document.getElementById('aiWorkerUrlInput3d');
+  const val = input ? input.value.trim().replace(/\/+$/, '') : '';
+  if (!val) {
+    const msg = document.getElementById('aiModalTestMsg3d');
+    if (msg) { msg.style.color = '#b91c1c'; msg.textContent = 'URL ထည့်ပေးပါ။'; }
+    return;
+  }
+  localStorage.setItem('ai_2d_worker_url', val);
+  closeAiWorkerModal3D();
+  showAiStatus3D('✅ AI Worker URL သိမ်းဆည်းပြီးပါပြီ: ' + val, false);
+}
+
+async function testAiWorkerHealth3D() {
+  const input = document.getElementById('aiWorkerUrlInput3d');
+  const msg = document.getElementById('aiModalTestMsg3d');
+  const val = (input ? input.value : getAiWorkerUrl3D()).trim().replace(/\/+$/, '');
+  if (!val) return;
+  if (msg) { msg.style.color = '#334155'; msg.textContent = 'စစ်ဆေးနေသည်...'; }
+  try {
+    const res = await fetch(val + '/api/health');
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      if (msg) { msg.style.color = '#15803d'; msg.textContent = '✅ ချိတ်ဆက်မှု အောင်မြင်ပါသည်!'; }
+    } else {
+      throw new Error(data.error || ('HTTP ' + res.status));
+    }
+  } catch (err) {
+    if (msg) { msg.style.color = '#b91c1c'; msg.textContent = '❌ မအောင်မြင်ပါ: ' + err.message; }
+  }
+}
+
+function appendLines3D(field, linesText) {
+  const existing = field.value.trim();
+  field.value = existing ? (existing + '\n' + linesText) : linesText;
+  field.scrollTop = field.scrollHeight;
+}
+
+async function parseMessyTextWithAI3D() {
+  const field = document.getElementById('mainInput');
+  const btn = document.getElementById('btnAiParse3d');
+  const text = field ? field.value.trim() : '';
+  if (!text) {
+    showAiStatus3D('⚠️ စာရင်း အရင်ထည့်ပါ။', true);
+    return;
+  }
+  const oldLabel = btn ? btn.textContent : '🤖 AI';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+  showAiStatus3D('🤖 AI Agent ဖြင့် 3D စာရင်းခွဲထုတ်နေသည်...', false);
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    let res;
+    try {
+      res = await fetch(getAiWorkerUrl3D() + '/api/parse-3d', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({ text })
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    if (Array.isArray(data.normalized_lines) && data.normalized_lines.length) {
+      field.value = data.normalized_lines.join('\n');
+      field.focus();
+      const noteMsg = data.notes ? (' | မှတ်ချက်: ' + data.notes) : '';
+      showAiStatus3D('✅ AI ခွဲထုတ်ပြီးပါပြီ။ စစ်ဆေးပြီး Enter နှိပ်ပါ။' + noteMsg, false);
+    } else {
+      showAiStatus3D('⚠️ AI မှ 3D စာရင်းခွဲထုတ်၍ မရပါ။', true);
+    }
+  } catch (err) {
+    const errText = err.name === 'AbortError' ? 'AI စစ်ဆေးချိန် ကျော်လွန်သွားပါသည် (Timeout)' : err.message;
+    showAiStatus3D('❌ AI 3D စာရင်းခွဲရာတွင် အမှားရှိနေသည်: ' + errText, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+  }
+}
+
+function imageToResizedCanvas3D(file, maxSide) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('ပုံဖွင့်၍ မရပါ')); };
+    img.src = url;
+  });
+}
+
+async function openCameraScan3D() {
+  closeCameraScan3D();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    document.getElementById('cameraFallbackInput3d').click();
+    return;
+  }
+  try {
+    camStream3D = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    });
+  } catch (e) {
+    document.getElementById('cameraFallbackInput3d').click();
+    return;
+  }
+  let ov = document.getElementById('camScanOverlay3d');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'camScanOverlay3d';
+    ov.style.cssText = 'position:fixed;inset:0;background:#000;z-index:10050;display:flex;flex-direction:column;';
+    ov.innerHTML =
+      '<video id="camScanVideo3d" autoplay playsinline muted style="flex:1;width:100%;min-height:0;object-fit:contain;background:#000;"></video>' +
+      '<div style="display:flex;gap:12px;padding:14px;justify-content:center;background:#111;">' +
+      '<button type="button" onclick="closeCameraScan3D()" style="padding:12px 18px;border:none;border-radius:10px;background:#555;color:#fff;font-size:16px;">ပိတ်</button>' +
+      '<button type="button" onclick="captureCameraScan3D()" style="padding:12px 28px;border:none;border-radius:10px;background:#16a085;color:#fff;font-size:18px;font-weight:bold;">📸 ရိုက်ပြီး ဖတ်မည်</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+  }
+  ov.style.display = 'flex';
+  const v = document.getElementById('camScanVideo3d');
+  v.srcObject = camStream3D;
+  try { await v.play(); } catch (e) {}
+}
+
+function closeCameraScan3D() {
+  if (camStream3D) { camStream3D.getTracks().forEach(t => t.stop()); camStream3D = null; }
+  const ov = document.getElementById('camScanOverlay3d');
+  if (ov) ov.style.display = 'none';
+}
+
+function captureCameraScan3D() {
+  const v = document.getElementById('camScanVideo3d');
+  if (!v || !v.videoWidth) { alert('ကင်မရာ မအသင့်ဖြစ်သေးပါ၊ ခဏစောင့်ပါ။'); return; }
+  const c = document.createElement('canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  c.toBlob(blob => {
+    closeCameraScan3D();
+    if (!blob) { alert('ပုံယူ၍ မရပါ'); return; }
+    const file = new File([blob], 'camera3d.jpg', { type: 'image/jpeg' });
+    scanImage3D({ files: [file], value: '' });
+  }, 'image/jpeg', 0.9);
+}
+
+async function runTesseractFallback3D(file, inputArea, originalPlaceholder) {
+  if (typeof Tesseract === 'undefined') {
+    showAiStatus3D('❌ Offline ဖြစ်နေသောကြောင့် Tesseract OCR ကို ဖွင့်၍ မရပါ။', true);
+    inputArea.placeholder = originalPlaceholder;
+    return;
+  }
+  try {
+    showAiStatus3D('🔍 Tesseract ဖြင့် ပုံဖတ်နေပါသည်...', false);
+    inputArea.placeholder = "🚀 Tesseract ဖြင့် ဖတ်နေသည်...";
+    if (ocrWorker3D === null) {
+      showAiStatus3D('⏳ ပထမဆုံးအကြိမ်မို့ မြန်မာစာ OCR ဖိုင် ဒေါင်းလုပ်ဆွဲနေပါသည်...', false);
+      ocrWorker3D = await Tesseract.createWorker('eng+mya', 1, {
+        logger: m => {
+          if (m.status === 'recognizing text') {
+            const p = Math.round(m.progress * 100);
+            showAiStatus3D(`👀 စာဖတ်နေသည်... ${p}%`, false);
+          }
+        }
+      });
+    }
+    const canvas = await imageToResizedCanvas3D(file, 1400);
+    const { data: { text } } = await ocrWorker3D.recognize(canvas);
+    const cleanLines = text
+      .split(/\r?\n/)
+      .map(l => l.replace(/[^0-9a-zA-Z\u1000-\u109f\s*]/g, ' ').replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    if (cleanLines.length === 0) {
+      showAiStatus3D('⚠️ ပုံထဲတွင် စာများ မတွေ့ပါ (သို့) ပုံမရှင်းပါ။', true);
+    } else {
+      appendLines3D(inputArea, cleanLines.join('\n'));
+      showAiStatus3D('✅ Scan ဖတ်ပြီးပါပြီ။ စစ်ဆေးပြီး Enter နှိပ်ပါ။', false);
+    }
+  } catch (err) {
+    ocrWorker3D = null;
+    showAiStatus3D('❌ Scan Error: ' + err.message, true);
+  } finally {
+    inputArea.placeholder = originalPlaceholder;
+  }
+}
+
+async function scanImage3D(input) {
+  if (!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  const inputArea = document.getElementById('mainInput');
+  const originalPlaceholder = inputArea.placeholder;
+  inputArea.placeholder = "🤖 AI ဖြင့် ပုံဖတ်နေသည်...";
+  showAiStatus3D('🤖 AI ဖြင့် 3D ပုံဖတ်နေပါသည်... (ခဏစောင့်ပါ)', false);
+
+  try {
+    const c = await imageToResizedCanvas3D(file, 1024);
+    const b64 = c.toDataURL('image/jpeg', 0.75).split(',')[1];
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    let res;
+    try {
+      res = await fetch(getAiWorkerUrl3D() + '/api/parse-3d', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({ imageBase64: b64, mimeType: 'image/jpeg' })
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    const data = await res.json();
+    if (res.ok && data.ok && Array.isArray(data.normalized_lines) && data.normalized_lines.length) {
+      appendLines3D(inputArea, data.normalized_lines.join('\n'));
+      inputArea.placeholder = originalPlaceholder;
+      const noteMsg = data.notes ? (' | မှတ်ချက်: ' + data.notes) : '';
+      showAiStatus3D('✅ AI ဖြင့် 3D ပုံဖတ်ပြီးပါပြီ။ စစ်ဆေးပြီး Enter နှိပ်ပါ။' + noteMsg, false);
+      input.value = '';
+      return;
+    }
+    throw new Error(data.error || ('HTTP ' + res.status));
+  } catch (aiErr) {
+    inputArea.placeholder = originalPlaceholder;
+    const errText = aiErr.name === 'AbortError' ? 'AI စစ်ဆေးချိန် ကျော်လွန်သွားပါသည် (Timeout)' : aiErr.message;
+    showAiStatus3D('⚠️ AI ဖတ်၍ မရပါ: ' + errText, true);
+    if (await showCustomConfirm('AI ဖတ်၍ မရပါ', `❌ AI ဖြင့် ပုံဖတ်၍ မရပါ:\n${errText}\n\nTesseract (Offline Scan) ဖြင့် ဆက်ဖတ်မလား?`)) {
+      runTesseractFallback3D(file, inputArea, originalPlaceholder);
+    }
+  }
+  input.value = '';
+}
+
+function fileToBase643D(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const res = String(reader.result || '');
+      const idx = res.indexOf(',');
+      resolve(idx >= 0 ? res.slice(idx + 1) : res);
+    };
+    reader.onerror = () => reject(new Error('ဖိုင်ဖတ်၍ မရပါ'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function parseAudioWithAI3D(input) {
+  if (!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  const field = document.getElementById('mainInput');
+  const btn = document.getElementById('btnAudioFile3d');
+  if (file.size > 10 * 1024 * 1024) {
+    showAiStatus3D('⚠️ အသံဖိုင်အရွယ် 10MB ထက် ကြီးနေပါသည်။ ပိုတိုသောဖိုင် ထည့်ပေးပါ။', true);
+    input.value = '';
+    return;
+  }
+  const oldLabel = btn ? btn.textContent : '🎧';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+  showAiStatus3D('🎧 အသံဖိုင်ကို AI ဖြင့် နားထောင်ခွဲထုတ်နေသည်... (ခဏစောင့်ပါ)', false);
+
+  try {
+    const b64 = await fileToBase643D(file);
+    const audioMimeType = file.type || 'audio/mp3';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    let res;
+    try {
+      res = await fetch(getAiWorkerUrl3D() + '/api/parse-3d', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({ audioBase64: b64, audioMimeType })
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    if (Array.isArray(data.normalized_lines) && data.normalized_lines.length) {
+      appendLines3D(field, data.normalized_lines.join('\n'));
+      field.focus();
+      const noteMsg = data.notes ? (' | မှတ်ချက်: ' + data.notes) : '';
+      showAiStatus3D('✅ အသံဖိုင် ဖတ်ပြီးပါပြီ။ စစ်ဆေးပြီး Enter နှိပ်ပါ။' + noteMsg, false);
+    } else {
+      showAiStatus3D('⚠️ အသံဖိုင်ထဲမှ 3D စာရင်းခွဲထုတ်၍ မရပါ။', true);
+    }
+  } catch (err) {
+    const errText = err.name === 'AbortError' ? 'AI စစ်ဆေးချိန် ကျော်လွန်သွားပါသည် (Timeout)' : err.message;
+    showAiStatus3D('❌ အသံဖိုင် ဖတ်ရာတွင် အမှားရှိနေသည်: ' + errText, true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+    input.value = '';
+  }
+}
+</script>
+
+<script>
+function convertBurmeseToNumber3D(text) {
+  if (!text) return "";
+  text = text.toLowerCase().trim();
+  if (text.includes("ဆင်း") || text.includes("အိုကေ") || text === "ok") {
+    return "\n";
+  }
+  const replaceMap = [
+    [/တစ်သောင်း/g, "10000"], [/နှစ်သောင်း/g, "20000"], [/သုံးသောင်း/g, "30000"], [/ငါးသောင်း/g, "50000"],
+    [/တစ်ထောင်|တထောင်/g, "1000"], [/နှစ်ထောင်/g, "2000"], [/သုံးထောင်/g, "3000"], [/လေးထောင်/g, "4000"],
+    [/ငါးထောင်/g, "5000"], [/ခြောက်ထောင်/g, "6000"], [/ခုနစ်ထောင်/g, "7000"], [/ရှစ်ထောင်/g, "8000"], [/ကိုးထောင်/g, "9000"],
+    [/တစ်ရာ|တရာ/g, "100"], [/နှစ်ရာ/g, "200"], [/သုံးရာ/g, "300"], [/လေးရာ/g, "400"],
+    [/ငါးရာ/g, "500"], [/ခြောက်ရာ/g, "600"], [/ခုနစ်ရာ/g, "700"], [/ရှစ်ရာ/g, "800"], [/ကိုးရာ/g, "900"],
+    [/ငါးဆယ်/g, "50"], [/နှစ်ဆယ့်ငါး|နှစ်ဆယ့်ငါး/g, "25"],
+    [/ခွေပူး/g, " kp "], [/ခွေ/g, " k "], [/အာ|ပတ်လည်|ပြန်/g, " r "], [/ဒဲ့/g, " "],
+    [/သုည|၀/g, "0"], [/တစ်|၁/g, "1"], [/နှစ်|၂/g, "2"], [/သုံး|၃/g, "3"], [/လေး|၄/g, "4"],
+    [/ငါး|၅/g, "5"], [/ခြောက်|၆/g, "6"], [/ခုနစ်|ခုနှစ်|၇/g, "7"], [/ရှစ်|၈/g, "8"], [/ကိုး|၉/g, "9"]
+  ];
+  let out = text;
+  for (const [re, rep] of replaceMap) {
+    out = out.replace(re, rep);
+  }
+  return out.replace(/\s+/g, " ").trim();
+}
+
+function exportBackup3D() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const fileNameDate = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}`;
+  const dataToSave = {
+    type: '3D_BACKUP',
+    date: now.toISOString(),
+    allLedgerData: typeof allLedgerData !== 'undefined' ? allLedgerData : {},
+    allHistoryBatches: typeof allHistoryBatches !== 'undefined' ? allHistoryBatches : {},
+    customers: typeof customers !== 'undefined' ? customers : [],
+    shortcuts: typeof shortcuts !== 'undefined' ? shortcuts : {},
+    backups: JSON.parse(localStorage.getItem('3dPro_Backups') || '[]')
+  };
+  const jsonStr = JSON.stringify(dataToSave);
+  if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+    window.AppInventor.setWebViewString("SAVE_3D_BACKUP:" + jsonStr);
+  }
+  const blob = new Blob([jsonStr], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `3D_Backup_${fileNameDate}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showAiStatus3D('✅ 3D Backup ဖိုင် ထုတ်ယူပြီးပါပြီ။', false);
+}
+
+function receiveBackupData3D(jsonString) {
+  try {
+    const d = JSON.parse(jsonString);
+    if (!d || typeof d !== 'object') throw new Error('Invalid JSON');
+    if (d.allLedgerData) localStorage.setItem('3dPro_LedgerData', JSON.stringify(d.allLedgerData));
+    if (d.allHistoryBatches) localStorage.setItem('3dPro_HistoryBatches', JSON.stringify(d.allHistoryBatches));
+    if (d.customers) localStorage.setItem('3dPro_Customers', JSON.stringify(d.customers));
+    if (d.shortcuts) localStorage.setItem('3dPro_Shortcuts', JSON.stringify(d.shortcuts));
+    if (Array.isArray(d.backups)) localStorage.setItem('3dPro_Backups', JSON.stringify(d.backups));
+    alert('✅ 3D Backup ပြန်သွင်းပြီးပါပြီ! စာမျက်နှာကို ပြန်ဖွင့်ပါမည်။');
+    location.reload();
+  } catch (err) {
+    alert('❌ Backup ဖိုင် မှားယွင်းနေပါသည်: ' + err.message);
+  }
+}
+
+function importBackup3D(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    receiveBackupData3D(e.target.result);
+    input.value = '';
+  };
+  reader.readAsText(input.files[0]);
+}
 </script>
 </body>
 </html>
