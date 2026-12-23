@@ -857,7 +857,8 @@ input, textarea, select, .tab, .data-table td, .report-table td, .report-table t
     <button onclick="copyHistoryLog()" style="flex:1; min-width:100px; height:36px; background:#27ae60; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold; padding:0 4px; cursor:pointer;">📋 တစ်ဦးချင်း စာရင်း</button>
     <button onclick="copySplitOverLimitText1()" style="flex:1; min-width:110px; height:36px; background:#17a2b8; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold; padding:0 4px; cursor:pointer;">📤 Copy (Split ပုံစံ-၁)</button>
     <button onclick="copySplitOverLimitText2()" style="flex:1; min-width:110px; height:36px; background:#20c997; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold; padding:0 4px; cursor:pointer;">📤 Copy (Split ပုံစံ-၂)</button>
-    <button onclick="copyOverLimitText()" style="flex:1; min-width:90px; height:36px; background:#f39c12; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold; padding:0 4px; cursor:pointer;">📤 ကာရန် copy</button>
+    <button onclick="openDealerSplit()" style="flex:1; min-width:100px; height:36px; background:#6f42c1; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold;">ဒိုင်ခွဲတင်</button>
+<button onclick="copyOverLimitText()" style="flex:1; min-width:90px; height:36px; background:#f39c12; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold; padding:0 4px; cursor:pointer;">📤 ကာရန် copy</button>
     <button onclick="copyOverLimitTextR()" style="flex:1; min-width:100px; height:36px; background:#e67e22; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold; padding:0 4px; cursor:pointer;">📤 ကာရန် copy (R)</button>
     <button onclick="showProfitTable()" style="flex:1; min-width:90px; height:36px; background:#8e44ad; color:white; border:none; border-radius:6px; font-size:12px; font-weight:bold; padding:0 4px; cursor:pointer;">📊 အရှုံး/ အမြတ်</button>
 </div>
@@ -2201,7 +2202,27 @@ function copySplitOverLimitText() {
     for (let rawLine of rawLines) {
         if (!rawLine.trim()) continue;
 
-        let line = uniToEng(rawLine.toLowerCase());
+        // ရှေ့က - ၊ ရက်စွဲ၊ အချိန်၊ အမည်တွေကို ဖယ်မည်
+        let clean = rawLine
+            .replace(/^[^\[\]\d၀-၉]{0,40}\[[^\]]*\]/, ' ')
+            .replace(/^\s*(0?[1-9]|[12]\d|3[01])\/(0?[1-9]|[12]\d|3[01])\/(20)?2\d(?![\/\d]),?/, ' ')
+            .replace(/(^|[^\d])\d{1,2}:\d{2}(:\d{2})?(?!\d)(\s*[ap]\.?m\.?(?![a-z]))?/gi, '$1 ')
+            .replace(/[0-9၀-၉]{1,2}\s*နာရီ(\s*ခွဲ|\s*[0-9၀-၉]{1,2}\s*မိနစ်)?/g, ' ')
+            .replace(/^[\s\-–—]+/, '');
+        const cmdWord = /ပါ|ပတ်|အပူး|ခွေ|နက္ခ|နတ္ခ|ထိပ်|နောက်|ကပ်|ဘရ|ညီ|စုံ|^\s*(p|pw|nk|ap|r|t|h|b|k|kp|dk|mm|ss|sm|ms|kk|nn|kn|ng|sh|mh|st|mt|bro|power)\s*$/i;
+        clean = clean.replace(/^([^:\d]{1,30}):/, (m, n) => cmdWord.test(n) ? m : ' ');
+        customers.forEach(c => {
+            const n = String(c.name || '').trim();
+            if (n.length >= 2 && !cmdWord.test(n) && clean.trim().toLowerCase().startsWith(n.toLowerCase() + ' ')) clean = clean.trim().slice(n.length);
+        });
+        clean = clean.replace(/^[\s\-–—:]+/, '');
+        if (!/[0-9၀-၉]/.test(clean)) continue; // ခေါင်းစဉ်စာကြောင်း ကျော်မည်
+
+        // ခွေ အုပ်စု ၂ ခုနှင့်အထက် တစ်ကြောင်းတည်း ရေးထားလျှင် မသွင်းပါ
+        const kp = clean.split(/ခွေ|ခပ|kp|ka(?![a-z])/i);
+        const kpGroups = kp.length > 1 ? (kp[0].match(/[0-9၀-၉]+/g) || []).length : 0;
+
+        let line = uniToEng(clean.toLowerCase());
 
         // ထိပ်, နောက်, ထိပ်နောက်, r (အသွားအပြန်) ရှေ့က ဂဏန်းများကြား space များကို အလိုအလျောက် ပေါင်းပေးခြင်း
         line = line.replace(/(\d+)(?:\s+(\d+))+(?=\s*(?:h|t|th|ht|ထိပ်|နောက်|ထိပ်နောက်))/gi, function(match) {
@@ -2215,11 +2236,9 @@ function copySplitOverLimitText() {
         line = line.replace(/(\d+)\s*(?:ခွေပူး|ခွေ\s*ပူး|အပူးပါခွေ|အပူးပါ\s*ခွေ|ခွေအပူးပါ|ခွေ\s*အပူးပါ|ခွေp|ခွေa|ခပ|ka)\s*(\d+)/gi, '$1 kp $2');
         line = line.replace(/(?:ခွေပူး|ခွေ\s*ပူး|အပူးပါခွေ|အပူးပါ\s*ခွေ|ခွေအပူးပါ|ခွေ\s*အပူးပါ|ခွေp|ခွေa|ခပ|ka)/gi, 'kp');
         line = line.replace(/ညီအစ်ကို|ညီအကို|ညီကို|ညက|bro|br/g, 'bro');
-      
+				line = line.replace(/ပါဝါ|ပဝ|power/g, 'pw');
+      	line = line.replace(/အပါ|ပတ်သီး|ပါတ်|ပတ်|ပါ/g, 'p');
         line = line.replace(/အပူး၁၀ကွက်|အပူး10ကွက်|အပူးစုံ|အပူး|အပ|ပူး/g, 'ap');
-      
-        line = line.replace(/ပါဝါ|ပဝ|power/g, 'pw');
-        line = line.replace(/အပါ|ပတ်သီး|ပါတ်|ပတ်|ပါ/g, 'p');
           
         line = line.replace(/ဆရာ|ဦး|ဒေါ်|ဗျာ|ခင်ဗျာ|ရှင့်|နော်|ok|help|plz|hi|hello|mingalarpar/g, ' ');
         line = line.replace(/မနက်|ညနေ|နေ့လည်|နံ|နံက်|ည|morning|evening|am|pm/g, ' ');
@@ -2238,7 +2257,6 @@ function copySplitOverLimitText() {
               .replace(/ထိပ်စီး|ထိပ်|ထ/g, 'h');
 
         line = line.replace(/ခွေ\s*(.*?)\s*အပူး(?:ပါ)?/g, 'kp $1');
-        line = line.replace(/အပါ|ပတ်သီး|ပါတ်|ပတ်|ပါ/g, 'p'); 
         line = line.replace(/ခွေ|ခ/g, 'k').replace(/စုံစုံ/g, 'ss');
         
         line = line.replace(/အာ|@|©|®/g, 'r');
@@ -2260,10 +2278,24 @@ function copySplitOverLimitText() {
         }
         trim = trim.replace(/,/g, ' ');
 
+        // အပါ/ပတ်၊ ပါဝါ၊ နက္ခတ် တွင် r (အာ) ပါလာလျှင် ဖယ်မည်
+        const noR = trim.replace(/r/g, ' ');
+        const words = noR.match(/[a-z\u1000-\u109f]+/gi);
+        if (words && words.every(w => /^(p|pw|nk)$/i.test(w)) && !/r\s*\d+\s+\d+|\d{3,}\s*r\s*\d+/.test(trim)) {
+            trim = noR.replace(/\s+/g, ' ').trim();
+        }
+
+        // ပုံမှန်မဟုတ်သော ရေးနည်း (ရှေ့တွင် - ၊ r နှစ်ခါ၊ r နောက်တွင် ဂဏန်းပိုနေ)
+        const rSplit = trim.split('r');
+        const afterR = (rSplit[1] || '').match(/\d+/g) || [];
+        const isOdd = kpGroups > 1 || (!/bro/.test(trim) && (rSplit.length > 2 || afterR.length > 2 ||
+            (afterR.length === 2 && +afterR[0] >= 100 && afterR[1].length < 3)));
+
         // 📝 စာရင်း တကယ်ထည့်မည့် Function (Helper Function)
         const executeLineAddition = () => {
             let id = Date.now() + Math.random(); 
             let matches = [];
+            if (isOdd) return 'invalid';
             
             let singleHtMatch = trim.match(/^(\d+)\s*(?:ht|th|ထိပ်နောက်)\s*(\d+)$/i);
             let htMatch = trim.match(/^(\d+)\s*h\s*(\d+)\s*(?:t|n|နောက်)\s*(\d+)$/i);
@@ -2427,7 +2459,9 @@ function copySplitOverLimitText() {
             failedLines.push(rawLine);
         } else if (lineStatus === 'invalid') {
             failedLines.push(rawLine);
-            let reason = !/\d/.test(trim)
+            let reason = kpGroups > 1 ? `ခွေ အုပ်စု ${kpGroups} ခု ပါနေပါသည် - တစ်ကြောင်းစီ ခွဲရေးပါ`
+                    : isOdd ? 'ပုံမှန်မဟုတ်သော ရေးနည်းပါ - စစ်ဆေးပြီး ပြန်ရေးပါ'
+                    : !/\d/.test(trim)
                 ? 'ဂဏန်းနှင့် ငွေပမာဏ မပါဝင်ပါ'
                 : (/r|အာ/.test(trim) && /[a-z\u1000-\u109f]/.test(trim.replace(/bro/g, '').replace(/r|အာ/g, '')))
                 ? 'command (p, kp, b ...) နှင့် r ကို တစ်ကြောင်းတည်း ရောရေး၍ မရပါ - သီးခြားစီခွဲရေးပါ'
@@ -5089,6 +5123,73 @@ async function parseAudioWithAI(input) {
   }
 }
 
+</script>
+<div id="dealerModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;overflow:auto;padding:12px;">
+<div style="background:#fff;color:#222;border-radius:8px;padding:12px;max-width:480px;margin:auto;">
+<b>Over ဒိုင်ခွဲတင်</b>
+<p><label>တစ်ကွက် အများဆုံးယူမည် <input id="dsCap" type="number" placeholder="အကုန်" style="width:90px" oninput="renderDealerSplit()"></label></p>
+<p><label>ဒိုင်အရေအတွက် <select id="dsCount" onchange="renderDealerSplit()"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label></p>
+<div id="dsOut"></div>
+<button onclick="document.getElementById('dealerModal').style.display='none'" style="width:100%;padding:10px;">ပိတ်မည်</button>
+</div></div>
+<script>
+function splitAmounts(list, cap, n) {
+    const out = Array.from({length: n}, () => ({}));
+    list.forEach(({num, amt}) => {
+        const take = cap > 0 ? Math.min(amt, cap) : amt;
+        if (n === 1) { out[0][num] = take; return; }
+        const units = Math.floor(take / 50);
+        out.forEach((d, i) => {
+            const a = (Math.floor(units / n) + (i < units % n ? 1 : 0)) * 50;
+            if (a > 0) d[num] = a;
+        });
+    });
+    return out;
+}
+function groupLines(map, sort) {
+    const groups = {}, done = {};
+    const add = (key, num, size) => (groups[key] = groups[key] || {nums: [], size}).nums.push(num);
+    Object.keys(map).sort().forEach(num => {
+        if (done[num]) return;
+        const rev = num[1] + num[0], a = map[num], b = map[rev];
+        if (rev === num || !b) { add('= ' + a, num, a); return; }
+        done[rev] = true;
+        if (a === b) { add('r' + a, num, a); return; }
+        const low = Math.min(a, b), high = Math.max(a, b);
+        const first = low >= 100 ? low : high;
+        const second = first === low ? high : low;
+        if (first < 100) { add('= ' + a, num, a); add('= ' + b, rev, b); return; }
+        add(first + 'r' + second, a === first ? num : rev, high);
+    });
+    const list = Object.entries(groups);
+    if (sort === 'max') list.sort((x, y) => y[1].size - x[1].size);
+    if (sort === 'min') list.sort((x, y) => x[1].size - y[1].size);
+    return list.map(([key, g]) => g.nums.join(' ') + ' ' + key);
+}
+function renderDealerSplit() {
+    const { exportData, currentSort } = getExportDataList();
+    const cap = parseInt(document.getElementById('dsCap').value) || 0;
+    const n = parseInt(document.getElementById('dsCount').value);
+    const box = document.getElementById('dsOut');
+    box.textContent = exportData.length ? '' : 'အတင်မရှိပါ';
+    if (!exportData.length) return;
+    splitAmounts(exportData, cap, n).forEach((map, i) => {
+        const total = Object.values(map).reduce((t, a) => t + a, 0);
+        if (!total) return;
+        const text = groupLines(map, currentSort).join('\n') + '\nTotal: ' + total.toLocaleString();
+        const area = document.createElement('textarea');
+        area.readOnly = true; area.value = text; area.rows = 6; area.style.width = '100%';
+        const btn = document.createElement('button');
+        btn.textContent = 'ဒိုင် ' + (i + 1) + ' ကို Copy ကူးမည်';
+        btn.style.cssText = 'width:100%;padding:8px;margin-bottom:10px;';
+        btn.onclick = () => { copyToClipboard(text); btn.textContent = 'ဒိုင် ' + (i + 1) + ' Copy ကူးပြီး'; };
+        box.append(area, btn);
+    });
+}
+function openDealerSplit() {
+    document.getElementById('dealerModal').style.display = 'block';
+    renderDealerSplit();
+}
 </script>
 </body>
 </html>
